@@ -592,11 +592,13 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         return currentDirectoryManagers;
     }
 
+    synchronized void setCurrentDirectoryManagers(DirectoryManagerInterface[] newCurrentDirectoryManagers) {
+        currentDirectoryManagers = newCurrentDirectoryManagers;
+    }
+
     private void waitForDirectoryManagersToInit() {
         DirectoryManagerInterface[] directoryManagers;
-        synchronized (this) {
-            directoryManagers = currentDirectoryManagers;
-        }
+        directoryManagers = getCurrentDirectoryManagers();
         int directoryManagerCount = directoryManagers.length;
         for (int i = 0; i < directoryManagerCount; i++) {
             DirectoryManagerInterface directoryManagerInterface = directoryManagers[i];
@@ -605,6 +607,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                 archiveDirManagerProxy.waitForInitToComplete();
             }
         }
+        return;
     }
 
     private void initializeTheApplication() {
@@ -823,10 +826,9 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                             // later -- by hand.
                             setProjectName(QVCSConstants.QWIN_DEFAULT_PROJECT_NAME);
                             setAppendedPath("");
-                            synchronized (this) {
-                                currentDirectoryManagers = new DirectoryManagerInterface[1];
-                                currentDirectoryManagers[0] = rootDirectoryManager;
-                            }
+                            DirectoryManagerInterface[] newDirectoryManagers = new DirectoryManagerInterface[1];
+                            newDirectoryManagers[0] = rootDirectoryManager;
+                            setCurrentDirectoryManagers(newDirectoryManagers);
                         } else {
                             // Get the password string and set it using the line of code below.
                             // We'll want to cache the password in a map here so we don't ask the user for it again.
@@ -856,11 +858,10 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                 setServerName(server);
                 setProjectName(project);
                 setBranchName(branch);
-                synchronized (this) {
-                    currentDirectoryManagers = new DirectoryManagerInterface[1];
-                    currentDirectoryManagers[0] = rootDirectoryManager;
-                    fireThingsChanged();
-                }
+                DirectoryManagerInterface[] newCurrentDirectoryManagers = new DirectoryManagerInterface[1];
+                newCurrentDirectoryManagers[0] = rootDirectoryManager;
+                setCurrentDirectoryManagers(newCurrentDirectoryManagers);
+                fireThingsChanged();
             }
         } catch (Exception e) {
             warnProblem(e.getMessage());
@@ -959,7 +960,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         DirectoryManagerInterface cemeteryManager = null;
         String workfileBase = getUserLocationProperties().getWorkfileLocation(getServerName(), getProjectName(), getBranchName());
         String server = ProjectTreeControl.getInstance().getActiveServerName();
-        if (recurseFlag && !(directoryManager instanceof DirectoryManagerForRoot)) {
+        if (getRecurseFlag() && !(directoryManager instanceof DirectoryManagerForRoot)) {
             // Put the selected node as the first element in the array.
             List<DirectoryManagerInterface> directoryManagerList = new ArrayList<>();
 
@@ -1005,8 +1006,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
             directoryManagers = new DirectoryManagerInterface[1];
             directoryManagers[0] = directoryManager;
         }
-
-        currentDirectoryManagers = directoryManagers;
+        setCurrentDirectoryManagers(directoryManagers);
     }
 
     // Get the password for the current server.
@@ -1080,7 +1080,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         }
     }
 
-    void fireThingsChanged() {
+    synchronized void fireThingsChanged() {
         final ChangeEvent event = new ChangeEvent(this);
 
         // Install the thread tracking repaint manager.
@@ -1608,23 +1608,19 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
 
         filteredFileTableModel.setFilterCollection(filterCollection);
         filteredFileTableModel.setEnableFilters(true);
-        if ((currentDirectoryManagers != null) && (ignoreFilterChangeFlag == false)) {
+        if ((getCurrentDirectoryManagers() != null) && (ignoreFilterChangeFlag == false)) {
             // Put this on a separate thread since it could take some time.  We will put up a progress dialog.
             Runnable worker = () -> {
                 DirectoryManagerInterface directoryManager;
                 DirectoryManagerInterface[] directoryManagers;
 
-                synchronized (QWinFrame.getQWinFrame()) {
-                    directoryManager = currentDirectoryManagers[0];
-                }
+                directoryManager = getCurrentDirectoryManagers()[0];
                 getDirectoryManagers(directoryManager);
-                synchronized (QWinFrame.getQWinFrame()) {
-                    directoryManagers = currentDirectoryManagers;
-                }
+                directoryManagers = getCurrentDirectoryManagers();
                 filteredFileTableModel.setDirectoryManagers(directoryManagers, true, false);
             };
             // Put all this on a separate worker thread.
-            new Thread(worker, "QWinFrame1578").start();
+            new Thread(worker, "QWinFrame1623").start();
         }
 
         // We only ignore this once.  The basic problem here is that changing the project causes us to reset the filter collection combo box, and force a selection of the ALL
@@ -1679,24 +1675,27 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
 
     private void recurseButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_recurseButtonActionPerformed
     {//GEN-HEADEREND:event_recurseButtonActionPerformed
-        if (recurseFlag) {
+        // Don't bother to do anything here while there is stuff in-progress.
+        if (ClientTransactionManager.getInstance().getOpenTransactionCount() > 0) {
+            return;
+        }
+
+        if (getRecurseFlag()) {
             recurseButton.setIcon(noRecurseButtonImage);
-            recurseFlag = false;
+            toggleRecurseFlag(false);
         } else {
             recurseButton.setIcon(recurseButtonImage);
-            recurseFlag = true;
+            toggleRecurseFlag(true);
         }
 
         // Put the lengthy stuff on a separate thread.
         Runnable worker = () -> {
             try {
                 DirectoryManagerInterface directoryManager;
-                synchronized (QWinFrame.this) {
-                    if (currentDirectoryManagers != null) {
-                        directoryManager = currentDirectoryManagers[0];
-                    } else {
-                        directoryManager = null;
-                    }
+                if (getCurrentDirectoryManagers() != null) {
+                    directoryManager = getCurrentDirectoryManagers()[0];
+                } else {
+                    directoryManager = null;
                 }
 
                 if (directoryManager != null) {
@@ -1720,7 +1719,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         };
 
         // Put all this on a separate worker thread.
-        new Thread(worker, "QWinFrame1674").start();
+        new Thread(worker, "QWinFrame1717").start();
     }//GEN-LAST:event_recurseButtonActionPerformed
 
     private void viewMenuRefreshActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_viewMenuRefreshActionPerformed
@@ -2210,7 +2209,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         return appendedPath;
     }
 
-    boolean getRecurseFlag() {
+    synchronized boolean getRecurseFlag() {
         return recurseFlag;
     }
 
@@ -2218,10 +2217,14 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
      * Set the directory recursion flag.
      * @param flag the directory recursion flag; true to enable recursion; false to disable recursion (the default).
      */
-    public void setRecurseFlag(boolean flag) {
-        if (flag != recurseFlag) {
+    synchronized public void setRecurseFlag(boolean flag) {
+        if (flag != getRecurseFlag()) {
             recurseButtonActionPerformed(null);
         }
+    }
+
+    synchronized public void toggleRecurseFlag(boolean flag) {
+        recurseFlag = flag;
     }
 
     void setAppendedPath(String path) {
@@ -2401,18 +2404,16 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                 @Override
                 public void run() {
                     try {
-                        DirectoryManagerInterface[] directoryManagers = getCurrentDirectoryManagers();
+                        DirectoryManagerInterface[] oldDirectoryManagers = getCurrentDirectoryManagers();
 
                         // Call getDirectoryManagers to refresh the set of directoryManagers We do this so that if the recurse button is on, navigating to a different project will
                         // display all the files of that project as expected.  If we didn't do this, and this was the first time we navigated to the project, we wouldn't have the
                         // complete set of sub-directories, and as a result would not display all the files of the selected directory hierarchy.  By refreshing the directory list, we
                         // will actually succeed in displaying all the sub-directory files.
-                        if (directoryManagers != null) {
-                            synchronized (QWinFrame.getQWinFrame()) {
-                                getDirectoryManagers(directoryManagers[0]);
-                                directoryManagers = currentDirectoryManagers;
-                            }
-                            for (DirectoryManagerInterface directoryManager : directoryManagers) {
+                        if (oldDirectoryManagers != null) {
+                            getDirectoryManagers(oldDirectoryManagers[0]);
+                            DirectoryManagerInterface[] newDirectoryManagers = getCurrentDirectoryManagers();
+                            for (DirectoryManagerInterface directoryManager : newDirectoryManagers) {
                                 if (directoryManager.getWorkfileDirectoryManager() != null) {
                                     directoryManager.getWorkfileDirectoryManager().refresh();
                                 }
@@ -2423,7 +2424,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                                 }
                             }
                             AbstractFileTableModel dataModel = (AbstractFileTableModel) getFileTable().getModel();
-                            dataModel.setDirectoryManagers(directoryManagers, false, false);
+                            dataModel.setDirectoryManagers(oldDirectoryManagers, false, false);
                         }
                     } catch (Exception e) {
                         warnProblem("Caught exception: " + e.getClass().toString() + " : " + e.getLocalizedMessage());

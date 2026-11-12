@@ -1,4 +1,4 @@
-/*   Copyright 2004-2014 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -58,4 +58,17 @@ public interface WorkfileDirectoryManagerInterface {
      * Re-read the workfile directory from the file system and update the workfile information for this Workfile Directory Manager.
      */
     void refresh();
+
+    /**
+     * Get the changes in collection flag. This returns true if there have been
+     * any changes in any of the files in this directory.
+     * @return returns true if there have been any changes in any of the files in this directory
+     */
+    boolean getChangesInCollectionFlag();
+
+    /**
+     * Set the changes in collection flag.
+     * @param flag the value for the changes in collection flag;
+     */
+    void setChangesInCollectionFlag(boolean flag);
 }

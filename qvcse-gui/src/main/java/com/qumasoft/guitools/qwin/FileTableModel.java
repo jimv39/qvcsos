@@ -52,6 +52,7 @@ public class FileTableModel extends AbstractFileTableModel {
     private final JLabel jLabel;
     private Map<Comparable, MergedInfoInterface> sortedMap;
     private ArrayList<MergedInfoInterface> arrayList;
+    private int workerThreadCounter = 0;
 
     /**
      * Default constructor for FileTable Model.
@@ -264,6 +265,11 @@ public class FileTableModel extends AbstractFileTableModel {
         if (ClientTransactionManager.getInstance().getOpenTransactionCount() > 0) {
             return;
         }
+        if (workerThreadCounter > 0) {
+            return;
+        } else {
+            workerThreadCounter++;
+        }
 
         // Make sure we are not listeners to the old directory managers
         if (getDirectoryManagers() != null) {
@@ -369,10 +375,11 @@ public class FileTableModel extends AbstractFileTableModel {
                     };
                     SwingUtilities.invokeLater(fireChange);
                 }
+                --workerThreadCounter;
             }
         };
         // Put all this on a separate worker thread.
-        Thread workerThread = new Thread(worker, "FileTableModel366");
+        Thread workerThread = new Thread(worker, "FileTableModel382");
 
         // Wait for the bulk of the work to get done here
         synchronized (finalThis) {

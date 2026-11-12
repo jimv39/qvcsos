@@ -24,6 +24,8 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Workfile Digest Dictionary store. This class manages the storage of the workfile digest information.
+ * Each different server gets a different store. Within each store, each branch also gets its own
+ * separate workfile info.
  * @author Jim Voris
  */
 public class WorkfileDigestDictionaryStore implements java.io.Serializable {
@@ -31,7 +33,7 @@ public class WorkfileDigestDictionaryStore implements java.io.Serializable {
     // Create our logger object
     private static final transient Logger LOGGER = LoggerFactory.getLogger(WorkfileDigestDictionaryStore.class);
 
-    private final Map<Integer, WorkfileDigestDictionaryElement>  map;
+    private final Map<String, WorkfileDigestDictionaryElement>  map;
 
     /**
      * Default constructor.
@@ -42,13 +44,13 @@ public class WorkfileDigestDictionaryStore implements java.io.Serializable {
 
     void addWorkfileDigest(WorkfileInfoInterface workfileInfo, byte[] digest) {
         if ((workfileInfo != null) && (digest != null)) {
-            Integer key = getDigestKey(workfileInfo);
+            String key = getDigestKey(workfileInfo);
             map.put(key, new WorkfileDigestDictionaryElement(workfileInfo, digest));
         }
     }
 
     void removeWorkfileDigest(WorkfileInfoInterface workfileInfo) {
-        Integer key = getDigestKey(workfileInfo);
+        String key = getDigestKey(workfileInfo);
         if (key != null) {
             map.remove(key);
         }
@@ -57,7 +59,7 @@ public class WorkfileDigestDictionaryStore implements java.io.Serializable {
     byte[] lookupWorkfileDigest(WorkfileInfoInterface workfileInfo) {
         byte[] retVal = null;
         if (workfileInfo != null) {
-            Integer key = getDigestKey(workfileInfo);
+            String key = getDigestKey(workfileInfo);
             if (key != null) {
                 WorkfileDigestDictionaryElement element = map.get(key);
                 if (element != null) {
@@ -71,7 +73,7 @@ public class WorkfileDigestDictionaryStore implements java.io.Serializable {
     WorkfileInfoInterface lookupWorkfileInfo(WorkfileInfoInterface workfileInfo) {
         WorkfileInfoInterface retVal = null;
         if (workfileInfo != null) {
-            Integer key = getDigestKey(workfileInfo);
+            String key = getDigestKey(workfileInfo);
             if (key != null) {
                 WorkfileDigestDictionaryElement element = map.get(key);
                 if (element != null) {
@@ -87,8 +89,10 @@ public class WorkfileDigestDictionaryStore implements java.io.Serializable {
      * @param workfileInfo the workfile info from which to compute the digest key.
      * @return the computed digest key for the given workfile.
      */
-    private Integer getDigestKey(WorkfileInfoInterface workfileInfo) {
-        return workfileInfo.getFilenameId();
+    private String getDigestKey(WorkfileInfoInterface workfileInfo) {
+        String branchName = workfileInfo.getBranchName();
+        String key = String.format("%d:%s", workfileInfo.getFilenameId(), branchName);
+        return key;
     }
 
     void dumpMap() {

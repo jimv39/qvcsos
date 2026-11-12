@@ -1,4 +1,4 @@
-/*   Copyright 2004-2023 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -46,6 +46,7 @@ public abstract class ArchiveDirManagerBase implements ArchiveDirManagerInterfac
     private TimerTask instanceNotifyListenerTask = null;
     private final EventListenerList instanceChangeListenerArray = new EventListenerList();
     private final Map<String, ArchiveInfoInterface> instanceArchiveInfoCollection = Collections.synchronizedMap(new TreeMap<>());
+    private boolean changesInCollectionFlag = false;
 
     /**
      * Creates a new instance of ArchiveDirManagerBase.
@@ -258,5 +259,24 @@ public abstract class ArchiveDirManagerBase implements ArchiveDirManagerInterfac
      */
     public EventListenerList getChangeListenerArray() {
         return instanceChangeListenerArray;
+    }
+
+    /**
+     * Get the changes in collection flag. This returns true if there have been
+     * any changes in any of the files in this directory.
+     * @return true if there have been changes in files for this directory.
+     */
+    @Override
+    public boolean getChangesInCollectionFlag() {
+        return changesInCollectionFlag;
+    }
+
+    /**
+     * Set the changes in collection flag.
+     * @param flag the value for the changes in collection flag;
+     */
+    @Override
+    public void setChangesInCollectionFlag(boolean flag) {
+        changesInCollectionFlag = flag;
     }
 }

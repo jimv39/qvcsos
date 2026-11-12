@@ -230,6 +230,7 @@ public final class ArchiveDirManagerProxy extends ArchiveDirManagerBase {
                     proxyCache.removeLogFileProxy(branchInfo.getBranchId(), logFileProxy.getFileID());
                 }
             }
+            setChangesInCollectionFlag(true);
         }
     }
 
@@ -251,6 +252,7 @@ public final class ArchiveDirManagerProxy extends ArchiveDirManagerBase {
                 LogFileProxyCache proxyCache = LogFileProxyCacheFactory.getInstance(serverName).getLogFileProxyCache(branchInfo.getProjectId());
                 proxyCache.removeLogFileProxy(branchInfo.getBranchId(), logFileProxy.getFileID());
             }
+            setChangesInCollectionFlag(true);
         }
     }
 
@@ -328,6 +330,7 @@ public final class ArchiveDirManagerProxy extends ArchiveDirManagerBase {
             int transactionID = ClientTransactionManager.getInstance().sendBeginTransaction(transportProxy);
             SynchronizationManager.getSynchronizationManager().waitOnToken(transportProxy, renameData);
             ClientTransactionManager.getInstance().sendEndTransaction(transportProxy, transactionID);
+            setChangesInCollectionFlag(true);
         } catch (Exception e) {
             LOGGER.warn(e.getLocalizedMessage(), e);
         }

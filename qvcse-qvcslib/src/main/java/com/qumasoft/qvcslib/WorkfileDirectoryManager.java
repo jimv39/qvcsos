@@ -15,6 +15,7 @@
 package com.qumasoft.qvcslib;
 
 import java.io.File;
+import java.io.FileFilter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -41,6 +42,7 @@ public final class WorkfileDirectoryManager implements WorkfileDirectoryManagerI
     private final Map<String, WorkfileInfoInterface> workfileMap = Collections.synchronizedMap(new TreeMap<>());
     private ArchiveDirManagerInterface archiveDirManager = null;
     private DirectoryManager directoryManager = null;
+    private boolean changesInCollectionFlag = false;
 
     /**
      * Creates a new instance of WorkfileDirectoryManager.
@@ -133,8 +135,29 @@ public final class WorkfileDirectoryManager implements WorkfileDirectoryManagerI
      */
     @Override
     public synchronized void refresh() {
-        workfileMap.clear();
-        initDirectory();
+        FilterNoDirectories filterNoDirectories = new FilterNoDirectories();
+        File refreshDirectory = new File(directoryName);
+        File[] fileList = refreshDirectory.listFiles(filterNoDirectories);
+        if (fileList != null && (fileList.length == workfileMap.size())) {
+            for (File newFile : fileList) {
+                WorkfileInfoInterface workfileInfoFromMap = workfileMap.get(newFile.getName());
+                if (workfileInfoFromMap.getWorkfileSize() != newFile.length()) {
+                    setChangesInCollectionFlag(true);
+                    break;
+                }
+                if (workfileInfoFromMap.getWorkfileLastChangedDate().getTime() != newFile.lastModified()) {
+                    setChangesInCollectionFlag(true);
+                    break;
+                }
+            }
+        } else {
+            setChangesInCollectionFlag(true);
+            reportSizeDifferences(fileList);
+        }
+        if (getChangesInCollectionFlag()) {
+            workfileMap.clear();
+            initDirectory();
+        }
     }
 
     /**
@@ -173,5 +196,58 @@ public final class WorkfileDirectoryManager implements WorkfileDirectoryManagerI
     public synchronized WorkfileInfoInterface lookupWorkfileInfo(String shortWorkfileName) {
         WorkfileInfoInterface workfileInfo = workfileMap.get(shortWorkfileName);
         return workfileInfo;
+    }
+
+    /**
+     * Get the changes in collection flag. This returns true if there have been
+     * any changes in any of the files in this directory.
+     * @return true if there have been changes in files for this directory.
+     */
+    @Override
+    public boolean getChangesInCollectionFlag() {
+        return changesInCollectionFlag;
+    }
+
+    /**
+     * Set the changes in collection flag.
+     * @param flag the value for the changes in collection flag;
+     */
+    @Override
+    public void setChangesInCollectionFlag(boolean flag) {
+        changesInCollectionFlag = flag;
+    }
+
+    private void reportSizeDifferences(File[] fileList) {
+        if (fileList != null) {
+            for (File file : fileList) {
+                WorkfileInfoInterface workfileInfo = workfileMap.get(file.getName());
+                if (workfileInfo == null) {
+                    LOGGER.warn("File missing from map: [" + file.getName() + "]");
+                }
+            }
+        }
+    }
+
+    class FilterNoDirectories implements FileFilter {
+
+        @Override
+        public boolean accept(File pathname) {
+            boolean flag = false;
+            try {
+                boolean ignoreFileFlag = false;
+                QvcsosClientIgnoreManager ignoreManager = QvcsosClientIgnoreManager.getInstance();
+                boolean isLink = !pathname.getAbsolutePath().equals(pathname.getCanonicalPath());
+                if (!isLink && pathname.isFile()) {
+                    ignoreFileFlag = ignoreManager.ignoreFile(WorkfileDirectoryManager.this.archiveDirManager.getAppendedPath(), pathname);
+                    if (!ignoreFileFlag) {
+                        flag = true;
+                    }
+                }
+            } catch (IOException e) {
+                LOGGER.warn("Accept failed for directory: [" + directoryName + "]. Caught exception: " + e.getLocalizedMessage());
+            } finally {
+                return flag;
+            }
+        }
     }
 }

@@ -1,4 +1,4 @@
-/*   Copyright 2004-2022 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -96,20 +96,33 @@ public class DirectoryManager implements DirectoryManagerInterface {
     public synchronized void mergeManagers() throws QVCSException {
         boolean cemeteryFlag = false;
         boolean ignoreFileFlag = false;
+        boolean changesInArchiveDirManagerCollectionFlag;
+        boolean changesInWorkfileDirManagerCollectionFlag = false;
 
         // The archive directory manager manager must be defined...
         if (archiveDirManager == null) {
             LOGGER.error("archive directory manager is not defined!!");
             throw new QVCSException("archive directory manager is not defined!!");
+        } else {
+            changesInArchiveDirManagerCollectionFlag = archiveDirManager.getChangesInCollectionFlag();
         }
+
         if (0 == archiveDirManager.getAppendedPath().compareTo(QVCSConstants.QVCSOS_CEMETERY_FAKE_APPENDED_PATH)) {
             cemeteryFlag = true;
         } else {
             if (workfileDirectoryManager == null) {
                 LOGGER.error("workfile directory manager is not defined!!");
                 throw new QVCSException("workfile directory manager is not defined!!");
+            } else {
+                changesInWorkfileDirManagerCollectionFlag = workfileDirectoryManager.getChangesInCollectionFlag();
             }
         }
+
+        if (!changesInArchiveDirManagerCollectionFlag && !changesInWorkfileDirManagerCollectionFlag) {
+            // Nothing to do here.
+            return;
+        }
+
         LOGGER.trace("DirectoryManager.mergeManagers for project::branch/appendedPath [{}]::[{}]/[{}] on thread: [{}]", getProjectName(), getBranchName(), getAppendedPath(),
                 Thread.currentThread().getName());
 
@@ -169,6 +182,10 @@ public class DirectoryManager implements DirectoryManagerInterface {
                     }
                 }
                 setHasChanged(true);
+                archiveDirManager.setChangesInCollectionFlag(false);
+                if (!cemeteryFlag) {
+                    workfileDirectoryManager.setChangesInCollectionFlag(false);
+                }
             } catch (java.util.ConcurrentModificationException e) {
                 LOGGER.info(e.getClass().toString() + ":" + e.getLocalizedMessage());
                 concurrentExceptionThrown = true;

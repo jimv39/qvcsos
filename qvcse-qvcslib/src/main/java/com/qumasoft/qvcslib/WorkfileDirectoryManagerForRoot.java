@@ -1,4 +1,4 @@
-/*   Copyright 2004-2014 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -84,5 +84,14 @@ public class WorkfileDirectoryManagerForRoot implements WorkfileDirectoryManager
     @Override
     public WorkfileInfo lookupWorkfileInfo(String shortWorkfileName) {
         return null;
+    }
+
+    @Override
+    public boolean getChangesInCollectionFlag() {
+        return false;
+    }
+
+    @Override
+    public void setChangesInCollectionFlag(boolean flag) {
     }
 }

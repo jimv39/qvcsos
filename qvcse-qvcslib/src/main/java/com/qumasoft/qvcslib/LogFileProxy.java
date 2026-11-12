@@ -1,4 +1,4 @@
-/*   Copyright 2004-2023 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -34,7 +34,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Logfile proxy. This class is used on the client to act as a proxy for an actual QVCS archive file (a.k.a. LogFile).
+ * Logfile proxy. This class is used on the client to act as a proxy for the file's representation on the server.
  * @author Jim Voris
  */
 public class LogFileProxy implements ArchiveInfoInterface {
@@ -274,6 +274,7 @@ public class LogFileProxy implements ArchiveInfoInterface {
                 int transactionID = ClientTransactionManager.getInstance().sendBeginTransaction(transportProxy);
                 SynchronizationManager.getSynchronizationManager().waitOnToken(transportProxy, clientRequest);
                 ClientTransactionManager.getInstance().sendEndTransaction(transportProxy, transactionID);
+                archiveDirManagerProxy.setChangesInCollectionFlag(true);
             retVal = true;
             } else {
                 LOGGER.warn("Cannot read [" + checkInFilename + "]. Checkin failed.");
@@ -345,6 +346,7 @@ public class LogFileProxy implements ArchiveInfoInterface {
         int transactionID = ClientTransactionManager.getInstance().sendBeginTransaction(transportProxy);
         SynchronizationManager.getSynchronizationManager().waitOnToken(transportProxy, clientRequest);
         ClientTransactionManager.getInstance().sendEndTransaction(transportProxy, transactionID);
+        archiveDirManagerProxy.setChangesInCollectionFlag(true);
         return true;
     }
 
