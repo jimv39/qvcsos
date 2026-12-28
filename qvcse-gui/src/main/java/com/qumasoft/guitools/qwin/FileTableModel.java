@@ -33,6 +33,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
@@ -52,7 +53,7 @@ public class FileTableModel extends AbstractFileTableModel {
     private final JLabel jLabel;
     private Map<Comparable, MergedInfoInterface> sortedMap;
     private ArrayList<MergedInfoInterface> arrayList;
-    private int workerThreadCounter = 0;
+    private final AtomicInteger workerThreadCounter = new AtomicInteger(0);
 
     /**
      * Default constructor for FileTable Model.
@@ -72,7 +73,7 @@ public class FileTableModel extends AbstractFileTableModel {
 
     /**
      * Returns the number of records managed by the data source object. A <B>JTable</B> uses this method to determine how many rows it should create and display. This method should
-     * be quick, as it is call by <B>JTable</B> quite frequently.
+     * be quick, as it is called by <B>JTable</B> quite frequently.
      *
      * @return the number or rows in the model
      * @see #getColumnCount
@@ -263,12 +264,15 @@ public class FileTableModel extends AbstractFileTableModel {
     public void setDirectoryManagers(final DirectoryManagerInterface[] managers, final boolean showProgressFlag, final boolean columnHeaderClickedFlag) {
         // Don't bother to do anything here while there is stuff in-progress.
         if (ClientTransactionManager.getInstance().getOpenTransactionCount() > 0) {
+            warnProblem("skip 267");
             return;
         }
-        if (workerThreadCounter > 0) {
+        if (workerThreadCounter.get() > 0) {
+            warnProblem("skip 271");
             return;
         } else {
-            workerThreadCounter++;
+            workerThreadCounter.getAndIncrement();
+            warnProblem("execute 275");
         }
 
         // Make sure we are not listeners to the old directory managers
@@ -292,9 +296,7 @@ public class FileTableModel extends AbstractFileTableModel {
         int transactionID = 0;
 
         // Show busy
-        if (columnHeaderClickedFlag) {
-            transactionID = ClientTransactionManager.getInstance().beginTransaction(fServerName);
-        }
+        transactionID = ClientTransactionManager.getInstance().beginTransaction(fServerName);
         final int fTransactionID = transactionID;
 
         Runnable worker = () -> {
@@ -368,23 +370,20 @@ public class FileTableModel extends AbstractFileTableModel {
                         if (showProgressFlag && progressMonitor != null) {
                             progressMonitor.close();
                         }
-                        if (columnHeaderClickedFlag) {
-                            ClientTransactionManager.getInstance().endTransaction(fServerName, fTransactionID);
-                        }
+                        ClientTransactionManager.getInstance().endTransaction(fServerName, fTransactionID);
                         fireTableChanged(new javax.swing.event.TableModelEvent(FileTableModel.this));
                     };
                     SwingUtilities.invokeLater(fireChange);
                 }
-                --workerThreadCounter;
+                workerThreadCounter.getAndDecrement();
             }
         };
-        // Put all this on a separate worker thread.
-        Thread workerThread = new Thread(worker, "FileTableModel382");
 
         // Wait for the bulk of the work to get done here
         synchronized (finalThis) {
             try {
-                workerThread.start();
+                // Put all this on a separate worker thread.
+                QWinFrame.getQWinFrame().getWorkerThreadPool().execute(worker);
                 finalThis.wait();
             } catch (InterruptedException e) {
                 warnProblem("Caught Interrupted exception waiting on setDirectoryManagers worker thread: " + e.getLocalizedMessage());

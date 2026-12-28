@@ -114,6 +114,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TimerTask;
 import java.util.TreeMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import javax.swing.AbstractAction;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -180,6 +182,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
     private RightParentPane rightParentPane;
     private Component originalGlassPane;
     private RemotePropertiesBaseClass currentRemoteProperties;
+    private final ExecutorService workerThreadPool;
 
     private final ActionRecurse actionRecurse;
     private final ActionCompare actionCompare;
@@ -295,6 +298,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         this.pendingPasswordMap = Collections.synchronizedMap(new TreeMap<>());
         this.rootDirectoryManager = new DirectoryManagerForRoot();
         this.commitCommentList.add("");
+        this.workerThreadPool = Executors.newCachedThreadPool();
 
         if (args.length > 0) {
             commandLineArgs = args;
@@ -411,6 +415,9 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
     }
 
     public void initialize(TransportProxyInterface transportProxy) {
+        // Global approach — set before any JOptionPane is shown
+        UIManager.put("OptionPane.messageFont", new Font("Arial", Font.PLAIN, 25));
+        UIManager.put("OptionPane.buttonFont", new Font("Arial", Font.PLAIN, 25));
         currentRemoteProperties = RemotePropertiesManager.getInstance().getRemoteProperties(getLoggedInUserName(), transportProxy);
         if (!initCompletedFlag) {
 
@@ -454,8 +461,12 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
             // Save the original glass pane.
             originalGlassPane = getGlassPane();
 
+            // Init the fonts
+            int fontSize = getRemoteProperties(getServerName()).getFontSize("","");
+            Font font = getFont(fontSize);
+
             // Set up the file menu.
-            initFileMenu();
+            initFileMenu(font);
 
             // Set up the project menu.
             initProjectMenu();
@@ -492,8 +503,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         return qvcsClientHomeDirectory;
     }
 
-    private void initFileMenu() {
-        Font menuFont = new Font("Arial", 0, MENU_FONT_SIZE);
+    private void initFileMenu(Font menuFont) {
 
         // =====================================================================
         getRightFilePane().addPopupMenuItems(fileMainMenu);
@@ -650,6 +660,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         // Init the fonts
         int fontSize = getRemoteProperties(getServerName()).getFontSize("","");
         setFontSize(fontSize);
+        UIManager.put("ToolTip.font", getFont(fontSize));
 
         // Initialize the log level.
         String logLevel = getRemoteProperties(getServerName()).getActivityPaneLogLevel();
@@ -787,6 +798,45 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
      */
     public void setFontSize(int fontSize) {
         getRemoteProperties(getServerName()).setFontSize("", "", fontSize);
+        Font font = getFont(fontSize);
+
+        mainMenuBar.setFont(font);
+        fileMainMenu.setFont(font);
+        projectMainMenu.setFont(font);
+        serverMainMenu.setFont(font);
+        viewMainMenu.setFont(font);
+        adminMainMenu.setFont(font);
+        reportMainMenu.setFont(font);
+        filterMainMenu.setFont(font);
+        helpMainMenu.setFont(font);
+        setLogLevelMenu.setFont(font);
+
+        filterActiveLabel.setFont(font);
+        byCommitIdFilterLabel.setFont(font);
+        byCommitIdFilterComboBox.setFont(font);
+        searchCommitMessageLabel.setFont(font);
+        searchCommitMessageTextField.setFont(font);
+        applySearchButton.setFont(font);
+        labelFilterNameLabel.setFont(font);
+        labelFilterComboBox.setFont(font);
+        frameStatusBar.setStatusFont(font);
+
+        changePasswordMenuItem.setFont(font);
+        enterpriseDocumentationMenuItem.setFont(font);
+        generateReportMenuItem.setFont(font);
+        helpMenuAbout.setFont(font);
+        maintainFileFiltersMenuItem.setFont(font);
+        userPreferencesMenuItem.setFont(font);
+        viewMenuRefresh.setFont(font);
+
+        logLevelALLRadioButtonMenuItem.setFont(font);
+        logLevelSevereRadioButtonMenuItem.setFont(font);
+        logLevelWarningRadioButtonMenuItem.setFont(font);
+        logLevelInfoRadioButtonMenuItem.setFont(font);
+        logLevelFineRadioButtonMenuItem.setFont(font);
+        logLevelFinerRadioButtonMenuItem.setFont(font);
+
+        filterComboBox.setFont(font);
 
         // Set the font size for the major visual elements of the application.
         getRightFilePane().setFontSize(fontSize);
@@ -850,7 +900,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                             };
 
                             // Put all this on a separate worker thread.
-                            new Thread(worker, "QWinFrame837").start();
+                            workerThreadPool.execute(worker);
                         }
                     }
                 }
@@ -916,7 +966,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                 setTransactionInProgress(true);
 
                 // Put all this on a separate worker thread.
-                new Thread(worker, "QWinFrame902").start();
+                workerThreadPool.execute(worker);
             } else {
                 projectListRequestedFlag.put(serverProperties.getServerName(), Boolean.TRUE);
                 currentRemoteProperties = RemotePropertiesManager.getInstance().getRemoteProperties(usernamePassword.userName, existingTransportProxy);
@@ -925,7 +975,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                 };
 
                 // Put all this on a separate worker thread.
-                new Thread(worker, "QWinFrame911").start();
+                workerThreadPool.execute(worker);
             }
         }
     }
@@ -1620,7 +1670,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                 filteredFileTableModel.setDirectoryManagers(directoryManagers, true, false);
             };
             // Put all this on a separate worker thread.
-            new Thread(worker, "QWinFrame1623").start();
+            workerThreadPool.execute(worker);
         }
 
         // We only ignore this once.  The basic problem here is that changing the project causes us to reset the filter collection combo box, and force a selection of the ALL
@@ -1719,7 +1769,8 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
         };
 
         // Put all this on a separate worker thread.
-        new Thread(worker, "QWinFrame1717").start();
+        workerThreadPool.execute(worker);
+
     }//GEN-LAST:event_recurseButtonActionPerformed
 
     private void viewMenuRefreshActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_viewMenuRefreshActionPerformed
@@ -2070,6 +2121,14 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
      */
     public RemotePropertiesBaseClass getUserLocationProperties() {
         return getRemoteProperties(getActiveServerProperties().getServerName());
+    }
+
+    /**
+     * Get the worker thread pool.
+     * @return the worker thread pool.
+     */
+    public ExecutorService getWorkerThreadPool() {
+        return this.workerThreadPool;
     }
 
     /**
@@ -2424,7 +2483,7 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
                                 }
                             }
                             AbstractFileTableModel dataModel = (AbstractFileTableModel) getFileTable().getModel();
-                            dataModel.setDirectoryManagers(oldDirectoryManagers, false, false);
+                            dataModel.setDirectoryManagers(newDirectoryManagers, false, false);
                         }
                     } catch (Exception e) {
                         warnProblem("Caught exception: " + e.getClass().toString() + " : " + e.getLocalizedMessage());
@@ -2693,7 +2752,6 @@ public final class QWinFrame extends JFrame implements PasswordChangeListenerInt
             Runnable later = () -> {
                 originalGlassPane.setVisible(false);
                 originalGlassPane.setCursor(null);
-                refreshCurrentBranch();
             };
             SwingUtilities.invokeLater(later);
         }
