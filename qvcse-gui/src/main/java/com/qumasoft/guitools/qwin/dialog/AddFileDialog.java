@@ -65,51 +65,61 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        okButton = new javax.swing.JButton();
-        cancelButton = new javax.swing.JButton();
+        parentPanel = new javax.swing.JPanel();
+        topPanel = new javax.swing.JPanel();
+        insideTopPanel = new javax.swing.JPanel();
+        fromWorkfilePanel = new javax.swing.JPanel();
         workfileLocationLabel = new javax.swing.JLabel();
+        workfileNamePanel = new javax.swing.JPanel();
         workfileLocation = new javax.swing.JTextField();
         workfileLocationButton = new javax.swing.JButton();
+        descriptionOfFilePanel = new javax.swing.JPanel();
         descriptionOfFileLabel = new javax.swing.JLabel();
         descriptionOfFile = new javax.swing.JTextArea();
+        nextPrevClearPanel = new javax.swing.JPanel();
         nextButton = new javax.swing.JButton();
         prevButton = new javax.swing.JButton();
         clearButton = new javax.swing.JButton();
+        bottomPanel = new javax.swing.JPanel();
+        buttonPanel = new javax.swing.JPanel();
+        okButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setTitle("Add File");
-        setResizable(false);
+        setMinimumSize(new java.awt.Dimension(550, 600));
+        setPreferredSize(new java.awt.Dimension(550, 600));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
+        getContentPane().setLayout(new java.awt.BorderLayout(1, 1));
 
-        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        okButton.setText("   OK   ");
-        okButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        okButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        okButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        okButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                okButtonActionPerformed(evt);
-            }
-        });
+        parentPanel.setLayout(new java.awt.BorderLayout());
 
-        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        cancelButton.setText("Cancel");
-        cancelButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        cancelButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cancelButtonActionPerformed(evt);
-            }
-        });
+        topPanel.setLayout(new java.awt.BorderLayout());
+
+        insideTopPanel.setLayout(new java.awt.BorderLayout());
+
+        fromWorkfilePanel.setLayout(new java.awt.BorderLayout());
 
         workfileLocationLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         workfileLocationLabel.setText("From the workfile");
+        fromWorkfilePanel.add(workfileLocationLabel, java.awt.BorderLayout.NORTH);
+
+        workfileNamePanel.setPreferredSize(new java.awt.Dimension(500, 58));
+        workfileNamePanel.setLayout(new java.awt.BorderLayout(2, 2));
 
         workfileLocation.setEditable(false);
+        workfileLocation.setMinimumSize(new java.awt.Dimension(450, 48));
+        workfileLocation.setPreferredSize(new java.awt.Dimension(450, 48));
+        workfileNamePanel.add(workfileLocation, java.awt.BorderLayout.WEST);
+
+        fromWorkfilePanel.add(workfileNamePanel, java.awt.BorderLayout.WEST);
 
         workfileLocationButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         workfileLocationButton.setText("...");
@@ -118,9 +128,15 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
                 workfileLocationButtonActionPerformed(evt);
             }
         });
+        fromWorkfilePanel.add(workfileLocationButton, java.awt.BorderLayout.LINE_END);
+
+        insideTopPanel.add(fromWorkfilePanel, java.awt.BorderLayout.NORTH);
+
+        descriptionOfFilePanel.setLayout(new java.awt.BorderLayout());
 
         descriptionOfFileLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         descriptionOfFileLabel.setText("Description of this file:");
+        descriptionOfFilePanel.add(descriptionOfFileLabel, java.awt.BorderLayout.NORTH);
 
         descriptionOfFile.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         descriptionOfFile.setLineWrap(true);
@@ -130,6 +146,13 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
         descriptionOfFile.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         descriptionOfFile.setMaximumSize(new java.awt.Dimension(102, 120));
         descriptionOfFile.setMinimumSize(new java.awt.Dimension(102, 120));
+        descriptionOfFilePanel.add(descriptionOfFile, java.awt.BorderLayout.CENTER);
+
+        insideTopPanel.add(descriptionOfFilePanel, java.awt.BorderLayout.CENTER);
+
+        topPanel.add(insideTopPanel, java.awt.BorderLayout.NORTH);
+
+        nextPrevClearPanel.setPreferredSize(new java.awt.Dimension(500, 58));
 
         nextButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         nextButton.setMnemonic('x');
@@ -140,6 +163,7 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
                 nextButtonActionPerformed(evt);
             }
         });
+        nextPrevClearPanel.add(nextButton);
 
         prevButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         prevButton.setMnemonic('v');
@@ -151,6 +175,7 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
                 prevButtonActionPerformed(evt);
             }
         });
+        nextPrevClearPanel.add(prevButton);
 
         clearButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         clearButton.setText("Clear");
@@ -160,59 +185,128 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
                 clearButtonActionPerformed(evt);
             }
         });
+        nextPrevClearPanel.add(clearButton);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
-                    .add(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .add(nextButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                        .add(prevButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                        .add(clearButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                    .add(layout.createSequentialGroup()
-                        .add(12, 12, 12)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, descriptionOfFile, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, descriptionOfFileLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, workfileLocationLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, workfileLocation)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, layout.createSequentialGroup()
-                                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))))
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(workfileLocationButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 30, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+        topPanel.add(nextPrevClearPanel, java.awt.BorderLayout.CENTER);
+
+        parentPanel.add(topPanel, java.awt.BorderLayout.NORTH);
+
+        buttonPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 5, 0));
+
+        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        okButton.setText("   OK   ");
+        okButton.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        okButton.setMaximumSize(new java.awt.Dimension(120, 32));
+        okButton.setMinimumSize(new java.awt.Dimension(120, 32));
+        okButton.setPreferredSize(new java.awt.Dimension(120, 32));
+        okButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                okButtonActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(okButton);
+
+        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cancelButton.setText("Cancel");
+        cancelButton.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        cancelButton.setMaximumSize(new java.awt.Dimension(120, 32));
+        cancelButton.setMinimumSize(new java.awt.Dimension(120, 32));
+        cancelButton.setPreferredSize(new java.awt.Dimension(120, 32));
+        cancelButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cancelButtonActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(cancelButton);
+
+        org.jdesktop.layout.GroupLayout bottomPanelLayout = new org.jdesktop.layout.GroupLayout(bottomPanel);
+        bottomPanel.setLayout(bottomPanelLayout);
+        bottomPanelLayout.setHorizontalGroup(
+            bottomPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+            .add(bottomPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                .add(bottomPanelLayout.createSequentialGroup()
+                    .add(0, 0, Short.MAX_VALUE)
+                    .add(buttonPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE)))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(12, 12, 12)
-                .add(workfileLocationLabel)
-                .add(4, 4, 4)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(workfileLocationButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(workfileLocation, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .add(2, 2, 2)
-                .add(descriptionOfFileLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(descriptionOfFile, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(clearButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(prevButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(nextButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .add(33, 33, 33)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(33, Short.MAX_VALUE))
+        bottomPanelLayout.setVerticalGroup(
+            bottomPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+            .add(bottomPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                .add(bottomPanelLayout.createSequentialGroup()
+                    .add(0, 0, Short.MAX_VALUE)
+                    .add(buttonPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 146, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE)))
         );
+
+        parentPanel.add(bottomPanel, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 629, Short.MAX_VALUE)
+        );
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 438, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 629, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -311,15 +405,28 @@ public class AddFileDialog extends AbstractQWinCommandDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomPanel;
+    private javax.swing.JPanel bottomSpacerPanel;
+    private javax.swing.JPanel buttonPanel;
     private javax.swing.JButton cancelButton;
     private javax.swing.JButton clearButton;
     private javax.swing.JTextArea descriptionOfFile;
     private javax.swing.JLabel descriptionOfFileLabel;
+    private javax.swing.JPanel descriptionOfFilePanel;
+    private javax.swing.JPanel fromWorkfilePanel;
+    private javax.swing.JPanel insideTopPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton nextButton;
+    private javax.swing.JPanel nextPrevClearPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel parentPanel;
     private javax.swing.JButton prevButton;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topPanel;
+    private javax.swing.JPanel topSpacerPanel;
     private javax.swing.JTextField workfileLocation;
     private javax.swing.JButton workfileLocationButton;
     private javax.swing.JLabel workfileLocationLabel;
+    private javax.swing.JPanel workfileNamePanel;
     // End of variables declaration//GEN-END:variables
 }

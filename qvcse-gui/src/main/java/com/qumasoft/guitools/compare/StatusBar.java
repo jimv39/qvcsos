@@ -15,6 +15,7 @@
 package com.qumasoft.guitools.compare;
 
 import java.awt.Color;
+import java.awt.Font;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
@@ -38,6 +39,13 @@ class StatusBar extends Box {
             statusPanes[i] = new JLabel(panes[i]);
             statusPanes[i].setBorder(statusBorder);
             add(statusPanes[i]);
+        }
+    }
+
+    @Override
+    public void setFont(Font font) {
+        for (int i = 0; i < statusPanes.length; i++) {
+            statusPanes[i].setFont(font);
         }
     }
 

@@ -1,4 +1,4 @@
-/*   Copyright 2004-2019 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -14,14 +14,14 @@
  */
 package com.qumasoft.guitools.compare;
 
-import com.qumasoft.guitools.AbstractQVCSCommandDialog;
+import com.qumasoft.guitools.qwin.dialog.AbstractQWinCommandDialog;
 import javax.swing.JOptionPane;
 
 /**
  * Search dialog.
  * @author  Jim Voris
  */
-public class SearchDialog extends AbstractQVCSCommandDialog {
+public class SearchDialog extends AbstractQWinCommandDialog {
     private static final long serialVersionUID = 4382689020724817028L;
 
     private final CompareFrame parentCompareFrame;
@@ -30,6 +30,7 @@ public class SearchDialog extends AbstractQVCSCommandDialog {
         super(parent, true);
         parentCompareFrame = parent;
         initComponents();
+        setFont();
         center();
     }
 
@@ -41,146 +42,184 @@ public class SearchDialog extends AbstractQVCSCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        m_SearchForStringLabel = new javax.swing.JLabel();
-        m_SearchForStringTextArea = new javax.swing.JTextArea();
-        m_IgnoreCaseCheckBox = new javax.swing.JCheckBox();
-        m_FindNextButton = new javax.swing.JButton();
-        m_FindPreviousButton = new javax.swing.JButton();
-        m_CloseButton = new javax.swing.JButton();
-        m_RightBottomAnchor = new javax.swing.JLabel();
+        parentPanel = new javax.swing.JPanel();
+        searchForStringPanel = new javax.swing.JPanel();
+        searchForStringLabel = new javax.swing.JLabel();
+        searchForStringTextArea = new javax.swing.JTextArea();
+        ignoreCaseCheckBox = new javax.swing.JCheckBox();
+        nextPreviousCloseButtonPanel = new javax.swing.JPanel();
+        findNextButton = new javax.swing.JButton();
+        findPreviousButton = new javax.swing.JButton();
+        closeButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Search for string");
-        setResizable(false);
+        setMinimumSize(new java.awt.Dimension(600, 300));
+        setPreferredSize(new java.awt.Dimension(600, 300));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
-        m_SearchForStringLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_SearchForStringLabel.setText("Search for this string:");
+        parentPanel.setLayout(new java.awt.BorderLayout());
 
-        m_SearchForStringTextArea.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_SearchForStringTextArea.setToolTipText("Enter string to search for");
-        m_SearchForStringTextArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        m_SearchForStringTextArea.setMaximumSize(new java.awt.Dimension(2, 17));
-        m_SearchForStringTextArea.addKeyListener(new java.awt.event.KeyAdapter() {
+        searchForStringPanel.setLayout(new java.awt.BorderLayout());
+
+        searchForStringLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        searchForStringLabel.setText("Search for this string:");
+        searchForStringPanel.add(searchForStringLabel, java.awt.BorderLayout.NORTH);
+
+        searchForStringTextArea.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        searchForStringTextArea.setToolTipText("Enter string to search for");
+        searchForStringTextArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        searchForStringTextArea.setMaximumSize(new java.awt.Dimension(2, 17));
+        searchForStringTextArea.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
-                m_SearchForStringTextAreaKeyReleased(evt);
+                searchForStringTextAreaKeyReleased(evt);
             }
         });
+        searchForStringPanel.add(searchForStringTextArea, java.awt.BorderLayout.SOUTH);
 
-        m_IgnoreCaseCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_IgnoreCaseCheckBox.setText("Ignore case");
-        m_IgnoreCaseCheckBox.setToolTipText("Match upper or lower case");
+        parentPanel.add(searchForStringPanel, java.awt.BorderLayout.NORTH);
 
-        m_FindNextButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_FindNextButton.setText("Find Next");
-        m_FindNextButton.setToolTipText("");
-        m_FindNextButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        m_FindNextButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        m_FindNextButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        m_FindNextButton.addActionListener(new java.awt.event.ActionListener() {
+        ignoreCaseCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        ignoreCaseCheckBox.setText("Ignore case");
+        ignoreCaseCheckBox.setToolTipText("Match upper or lower case");
+        parentPanel.add(ignoreCaseCheckBox, java.awt.BorderLayout.CENTER);
+
+        findNextButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        findNextButton.setText("Find Next");
+        findNextButton.setToolTipText("");
+        findNextButton.setMaximumSize(new java.awt.Dimension(150, 35));
+        findNextButton.setMinimumSize(new java.awt.Dimension(150, 35));
+        findNextButton.setPreferredSize(new java.awt.Dimension(150, 35));
+        findNextButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_FindNextButtonActionPerformed(evt);
+                findNextButtonActionPerformed(evt);
             }
         });
+        nextPreviousCloseButtonPanel.add(findNextButton);
 
-        m_FindPreviousButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_FindPreviousButton.setText("Find Previous");
-        m_FindPreviousButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        m_FindPreviousButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        m_FindPreviousButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        m_FindPreviousButton.addActionListener(new java.awt.event.ActionListener() {
+        findPreviousButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        findPreviousButton.setText("Find Previous");
+        findPreviousButton.setMaximumSize(new java.awt.Dimension(150, 35));
+        findPreviousButton.setMinimumSize(new java.awt.Dimension(150, 35));
+        findPreviousButton.setPreferredSize(new java.awt.Dimension(150, 35));
+        findPreviousButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_FindPreviousButtonActionPerformed(evt);
+                findPreviousButtonActionPerformed(evt);
             }
         });
+        nextPreviousCloseButtonPanel.add(findPreviousButton);
 
-        m_CloseButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_CloseButton.setText("Close");
-        m_CloseButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        m_CloseButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        m_CloseButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        m_CloseButton.addActionListener(new java.awt.event.ActionListener() {
+        closeButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        closeButton.setText("Close");
+        closeButton.setMaximumSize(new java.awt.Dimension(150, 35));
+        closeButton.setMinimumSize(new java.awt.Dimension(150, 35));
+        closeButton.setPreferredSize(new java.awt.Dimension(150, 35));
+        closeButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                m_CloseButtonActionPerformed(evt);
+                closeButtonActionPerformed(evt);
             }
         });
+        nextPreviousCloseButtonPanel.add(closeButton);
 
-        m_RightBottomAnchor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        m_RightBottomAnchor.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        m_RightBottomAnchor.setText("  ");
-        m_RightBottomAnchor.setEnabled(false);
-        m_RightBottomAnchor.setFocusable(false);
-        m_RightBottomAnchor.setMaximumSize(new java.awt.Dimension(12, 12));
-        m_RightBottomAnchor.setMinimumSize(new java.awt.Dimension(12, 12));
-        m_RightBottomAnchor.setPreferredSize(new java.awt.Dimension(12, 12));
+        parentPanel.add(nextPreviousCloseButtonPanel, java.awt.BorderLayout.SOUTH);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(10, 10, 10)
-                .add(m_SearchForStringLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-            .add(layout.createSequentialGroup()
-                .add(10, 10, 10)
-                .add(m_SearchForStringTextArea, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-            .add(layout.createSequentialGroup()
-                .add(10, 10, 10)
-                .add(m_IgnoreCaseCheckBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-            .add(layout.createSequentialGroup()
-                .add(10, 10, 10)
-                .add(m_FindNextButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 110, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(m_FindPreviousButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 122, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(18, 18, 18)
-                .add(m_CloseButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 110, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-            .add(layout.createSequentialGroup()
-                .add(370, 370, 370)
-                .add(m_RightBottomAnchor, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 490, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(20, 20, 20)
-                .add(m_SearchForStringLabel)
-                .add(6, 6, 6)
-                .add(m_SearchForStringTextArea, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(14, 14, 14)
-                .add(m_IgnoreCaseCheckBox)
-                .add(17, 17, 17)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(layout.createSequentialGroup()
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                            .add(m_FindNextButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                            .add(m_CloseButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                        .add(5, 5, 5)
-                        .add(m_RightBottomAnchor, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                    .add(m_FindPreviousButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 153, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 490, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void m_SearchForStringTextAreaKeyReleased(java.awt.event.KeyEvent evt)//GEN-FIRST:event_m_SearchForStringTextAreaKeyReleased
-    {//GEN-HEADEREND:event_m_SearchForStringTextAreaKeyReleased
-        String currentString = m_SearchForStringTextArea.getText();
+    private void searchForStringTextAreaKeyReleased(java.awt.event.KeyEvent evt)//GEN-FIRST:event_searchForStringTextAreaKeyReleased
+    {//GEN-HEADEREND:event_searchForStringTextAreaKeyReleased
+        String currentString = searchForStringTextArea.getText();
         if (currentString.length() > 0) {
-            m_FindNextButton.setEnabled(true);
-            m_FindPreviousButton.setEnabled(true);
+            findNextButton.setEnabled(true);
+            findPreviousButton.setEnabled(true);
         } else {
-            m_FindNextButton.setEnabled(false);
-            m_FindPreviousButton.setEnabled(false);
+            findNextButton.setEnabled(false);
+            findPreviousButton.setEnabled(false);
         }
-    }//GEN-LAST:event_m_SearchForStringTextAreaKeyReleased
+    }//GEN-LAST:event_searchForStringTextAreaKeyReleased
 
-    private void m_CloseButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_m_CloseButtonActionPerformed
-    {//GEN-HEADEREND:event_m_CloseButtonActionPerformed
+    private void closeButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_closeButtonActionPerformed
+    {//GEN-HEADEREND:event_closeButtonActionPerformed
         closeDialog(null);
-    }//GEN-LAST:event_m_CloseButtonActionPerformed
+    }//GEN-LAST:event_closeButtonActionPerformed
 
     private void closeDialog(java.awt.event.WindowEvent evt)//GEN-FIRST:event_closeDialog
     {//GEN-HEADEREND:event_closeDialog
@@ -189,16 +228,16 @@ public class SearchDialog extends AbstractQVCSCommandDialog {
 
     @Override
     public void dismissDialog() {
-        m_CloseButtonActionPerformed(null);
+        closeButtonActionPerformed(null);
     }
 
-    private void m_FindPreviousButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_m_FindPreviousButtonActionPerformed
-    {//GEN-HEADEREND:event_m_FindPreviousButtonActionPerformed
+    private void findPreviousButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_findPreviousButtonActionPerformed
+    {//GEN-HEADEREND:event_findPreviousButtonActionPerformed
         FileContentsList currentList = FileContentsList.getLastFocus();
-        boolean ignoreCase = m_IgnoreCaseCheckBox.isSelected();
+        boolean ignoreCase = ignoreCaseCheckBox.isSelected();
         if (currentList != null) {
             int currentIndex = currentList.getSelectedIndex();
-            String searchString = m_SearchForStringTextArea.getText();
+            String searchString = searchForStringTextArea.getText();
             if (ignoreCase) {
                 searchString = searchString.toLowerCase();
             }
@@ -225,15 +264,15 @@ public class SearchDialog extends AbstractQVCSCommandDialog {
                 JOptionPane.showMessageDialog(parentCompareFrame, message, "Not Found", JOptionPane.INFORMATION_MESSAGE);
             }
         }
-    }//GEN-LAST:event_m_FindPreviousButtonActionPerformed
+    }//GEN-LAST:event_findPreviousButtonActionPerformed
 
-    private void m_FindNextButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_m_FindNextButtonActionPerformed
-    {//GEN-HEADEREND:event_m_FindNextButtonActionPerformed
-        boolean ignoreCase = m_IgnoreCaseCheckBox.isSelected();
+    private void findNextButtonActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_findNextButtonActionPerformed
+    {//GEN-HEADEREND:event_findNextButtonActionPerformed
+        boolean ignoreCase = ignoreCaseCheckBox.isSelected();
         FileContentsList currentList = FileContentsList.getLastFocus();
         if (currentList != null) {
             int currentIndex = currentList.getSelectedIndex();
-            String searchString = m_SearchForStringTextArea.getText();
+            String searchString = searchForStringTextArea.getText();
             if (ignoreCase) {
                 searchString = searchString.toLowerCase();
             }
@@ -261,14 +300,20 @@ public class SearchDialog extends AbstractQVCSCommandDialog {
                 JOptionPane.showMessageDialog(null, message, "Not Found", JOptionPane.INFORMATION_MESSAGE);
             }
         }
-    }//GEN-LAST:event_m_FindNextButtonActionPerformed
+    }//GEN-LAST:event_findNextButtonActionPerformed
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton m_CloseButton;
-    private javax.swing.JButton m_FindNextButton;
-    private javax.swing.JButton m_FindPreviousButton;
-    private javax.swing.JCheckBox m_IgnoreCaseCheckBox;
-    private javax.swing.JLabel m_RightBottomAnchor;
-    private javax.swing.JLabel m_SearchForStringLabel;
-    private javax.swing.JTextArea m_SearchForStringTextArea;
+    private javax.swing.JPanel bottomSpacerPanel;
+    private javax.swing.JButton closeButton;
+    private javax.swing.JButton findNextButton;
+    private javax.swing.JButton findPreviousButton;
+    private javax.swing.JCheckBox ignoreCaseCheckBox;
+    private javax.swing.JPanel leftSpacerPanel;
+    private javax.swing.JPanel nextPreviousCloseButtonPanel;
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JLabel searchForStringLabel;
+    private javax.swing.JPanel searchForStringPanel;
+    private javax.swing.JTextArea searchForStringTextArea;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 }

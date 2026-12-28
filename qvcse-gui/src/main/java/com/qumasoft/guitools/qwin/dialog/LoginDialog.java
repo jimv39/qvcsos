@@ -1,5 +1,5 @@
 /*
- * Copyright 2023-2025 Jim Voris.
+ * Copyright 2023-2026 Jim Voris.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,6 +27,9 @@ import com.qumasoft.qvcslib.Utility;
 import com.qumasoft.qvcslib.VisualCompareInterface;
 import com.qumasoft.qvcslib.WorkfileDigestManager;
 import com.qumasoft.qvcslib.response.ServerResponseInterface;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Font;
 import java.awt.Toolkit;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
@@ -41,6 +44,7 @@ import org.slf4j.LoggerFactory;
 public class LoginDialog extends javax.swing.JDialog implements TransportProxyListenerInterface, VisualCompareInterface {
     private static final Logger LOGGER = LoggerFactory.getLogger(LoginDialog.class);
     private static final int MAXIMUM_LOGIN_ATTEMPTS = 3;
+    private static final int LOGIN_FONT_SIZE = 20;
 
     private boolean isOKFlag = false;
     private boolean forceQWinFrameExit = false;
@@ -52,7 +56,9 @@ public class LoginDialog extends javax.swing.JDialog implements TransportProxyLi
      */
     public LoginDialog(java.awt.Frame parent) {
         super(parent, true);
+        Font font = new java.awt.Font("Arial", 0, LOGIN_FONT_SIZE);
         initComponents();
+        setFont(font);
         userNameTextField.setText(System.getProperty("user.name"));
         getRootPane().setDefaultButton(okButton);
         setLocation((Toolkit.getDefaultToolkit().getScreenSize().width) / 2 - getWidth() / 2, (Toolkit.getDefaultToolkit().getScreenSize().height) / 2 - getHeight() / 2);
@@ -79,6 +85,7 @@ public class LoginDialog extends javax.swing.JDialog implements TransportProxyLi
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Login");
+        setPreferredSize(new java.awt.Dimension(564, 450));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
@@ -122,7 +129,7 @@ public class LoginDialog extends javax.swing.JDialog implements TransportProxyLi
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(serverNameLabel)
-                    .addComponent(serverNameComboBox, 0, 365, Short.MAX_VALUE)
+                    .addComponent(serverNameComboBox, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(userNameLabel)
                     .addComponent(userNameTextField)
                     .addComponent(passwordLabel)
@@ -199,6 +206,39 @@ public class LoginDialog extends javax.swing.JDialog implements TransportProxyLi
             SwingUtilities.invokeLater(later);
         }
     }//GEN-LAST:event_addServerButtonActionPerformed
+
+    /**
+     * Set the font for the controls of the dialog to be larger (or smaller) based on the current setting for the application.
+     * @param font the font to use.
+     */
+    @Override
+    public void setFont(Font font) {
+        Component[] components = getContentPane().getComponents();
+        for (Component component : components) {
+            component.setFont(font);
+            if (component instanceof Container) {
+                Container container = (Container) component;
+                setContentsFont(font, container);
+            }
+        }
+    }
+
+    /**
+     * Recursive method to traverse into any containers so we set the fonts on all the components.
+     *
+     * @param font the font we are going to use.
+     * @param container a container of components.
+     */
+    private void setContentsFont(Font font, Container container) {
+        Component[] components = container.getComponents();
+        for (Component component : components) {
+            component.setFont(font);
+            if (component instanceof Container) {
+                Container childContainer = (Container) component;
+                setContentsFont(font, childContainer);
+            }
+        }
+    }
 
     private void loginToSelectedServer(ServerProperties serverProperties) {
 

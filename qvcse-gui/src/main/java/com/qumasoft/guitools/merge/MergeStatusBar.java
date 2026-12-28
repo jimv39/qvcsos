@@ -1,4 +1,4 @@
-/*   Copyright 2004-2019 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -16,6 +16,7 @@ package com.qumasoft.guitools.merge;
 
 import com.qumasoft.qvcslib.QVCSRuntimeException;
 import java.awt.Color;
+import java.awt.Font;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
@@ -35,13 +36,14 @@ class MergeStatusBar extends Box {
     private final BevelBorder statusBorder;
     private final String[] statusBarStrings;
 
-    MergeStatusBar() {
+    MergeStatusBar(Font font) {
         super(BoxLayout.X_AXIS);
         this.statusBarStrings = new String[] {"  Deleted  Lines ", "  Inserted  Lines ", "  Collision Area "};
         this.statusBorder = new BevelBorder(BevelBorder.LOWERED);
         statusPanes = new JLabel[statusBarStrings.length];
         for (int i = 0; i < statusBarStrings.length; i++) {
             statusPanes[i] = new JLabel(statusBarStrings[i]);
+            statusPanes[i].setFont(font);
             statusPanes[i].setBorder(statusBorder);
             add(statusPanes[i]);
         }

@@ -80,6 +80,12 @@ public class StatusBar extends JPanel {
         statusPanes[paneIndex].setText(text);
     }
 
+    public void setStatusFont(Font font) {
+        for (JLabel label : statusPanes) {
+            label.setFont(font);
+        }
+    }
+
     /**
      * Indicate progress.
      * @param flag visible (true) or not (false).

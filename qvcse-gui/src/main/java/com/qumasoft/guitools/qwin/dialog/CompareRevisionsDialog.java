@@ -1,4 +1,4 @@
-/*   Copyright 2004-2025 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -65,31 +65,94 @@ public class CompareRevisionsDialog extends AbstractQWinCommandDialog implements
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        revisionInfoPanel = new javax.swing.JPanel();
+        revisionsToComparePanel = new javax.swing.JPanel();
         revisionsToCompareLabel = new javax.swing.JLabel();
-        compareToWorkfileButton = new javax.swing.JButton();
-        closeButton = new javax.swing.JButton();
-        rightBottomAnchor = new javax.swing.JLabel();
         revisionListScrollPane = new javax.swing.JScrollPane();
         revisionsToCompareList = new javax.swing.JList();
-        compareToFileButton = new javax.swing.JButton();
+        revision1CommitMessagePanel = new javax.swing.JPanel();
         revision1CommitMessageLabel = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        revision1ScrollPane = new javax.swing.JScrollPane();
         revision1CommitMessageTextArea = new javax.swing.JTextArea();
+        revision2CommitMessagePanel = new javax.swing.JPanel();
         revision2CommitMessageLabel = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
+        revision2ScrollPane = new javax.swing.JScrollPane();
         revision2CommitMessageTextArea = new javax.swing.JTextArea();
+        buttonPanel = new javax.swing.JPanel();
+        compareToWorkfileButton = new javax.swing.JButton();
+        compareToFileButton = new javax.swing.JButton();
+        closeButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setTitle("Compare Revisions");
-        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        setResizable(false);
+        setMinimumSize(new java.awt.Dimension(700, 650));
+        setPreferredSize(new java.awt.Dimension(700, 650));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        revisionInfoPanel.setLayout(new java.awt.GridLayout(3, 1, 0, 1));
+
+        revisionsToComparePanel.setMinimumSize(new java.awt.Dimension(600, 150));
+        revisionsToComparePanel.setPreferredSize(new java.awt.Dimension(1098, 150));
+        revisionsToComparePanel.setLayout(new java.awt.BorderLayout());
+
         revisionsToCompareLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         revisionsToCompareLabel.setText("Revisions to compare:");
+        revisionsToComparePanel.add(revisionsToCompareLabel, java.awt.BorderLayout.NORTH);
+
+        revisionsToCompareList.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        revisionListScrollPane.setViewportView(revisionsToCompareList);
+
+        revisionsToComparePanel.add(revisionListScrollPane, java.awt.BorderLayout.CENTER);
+
+        revisionInfoPanel.add(revisionsToComparePanel);
+
+        revision1CommitMessagePanel.setMinimumSize(new java.awt.Dimension(600, 150));
+        revision1CommitMessagePanel.setPreferredSize(new java.awt.Dimension(1098, 150));
+        revision1CommitMessagePanel.setLayout(new java.awt.BorderLayout());
+
+        revision1CommitMessageLabel.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
+        revision1CommitMessageLabel.setText("First revision commit message:");
+        revision1CommitMessagePanel.add(revision1CommitMessageLabel, java.awt.BorderLayout.NORTH);
+
+        revision1CommitMessageTextArea.setColumns(20);
+        revision1CommitMessageTextArea.setLineWrap(true);
+        revision1CommitMessageTextArea.setRows(5);
+        revision1CommitMessageTextArea.setWrapStyleWord(true);
+        revision1ScrollPane.setViewportView(revision1CommitMessageTextArea);
+
+        revision1CommitMessagePanel.add(revision1ScrollPane, java.awt.BorderLayout.CENTER);
+
+        revisionInfoPanel.add(revision1CommitMessagePanel);
+
+        revision2CommitMessagePanel.setMinimumSize(new java.awt.Dimension(600, 150));
+        revision2CommitMessagePanel.setPreferredSize(new java.awt.Dimension(1098, 150));
+        revision2CommitMessagePanel.setLayout(new java.awt.BorderLayout());
+
+        revision2CommitMessageLabel.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
+        revision2CommitMessageLabel.setText("Second revision commit message:");
+        revision2CommitMessagePanel.add(revision2CommitMessageLabel, java.awt.BorderLayout.NORTH);
+
+        revision2CommitMessageTextArea.setColumns(20);
+        revision2CommitMessageTextArea.setLineWrap(true);
+        revision2CommitMessageTextArea.setRows(5);
+        revision2CommitMessageTextArea.setWrapStyleWord(true);
+        revision2ScrollPane.setViewportView(revision2CommitMessageTextArea);
+
+        revision2CommitMessagePanel.add(revision2ScrollPane, java.awt.BorderLayout.CENTER);
+
+        revisionInfoPanel.add(revision2CommitMessagePanel);
+
+        parentPanel.add(revisionInfoPanel, java.awt.BorderLayout.NORTH);
 
         compareToWorkfileButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         compareToWorkfileButton.setText("Compare to workfile");
@@ -99,26 +162,7 @@ public class CompareRevisionsDialog extends AbstractQWinCommandDialog implements
                 compareToWorkfileButtonActionPerformed(evt);
             }
         });
-
-        closeButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        closeButton.setText("Close");
-        closeButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                closeButtonActionPerformed(evt);
-            }
-        });
-
-        rightBottomAnchor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        rightBottomAnchor.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        rightBottomAnchor.setText("  ");
-        rightBottomAnchor.setEnabled(false);
-        rightBottomAnchor.setFocusable(false);
-        rightBottomAnchor.setMaximumSize(new java.awt.Dimension(12, 12));
-        rightBottomAnchor.setMinimumSize(new java.awt.Dimension(12, 12));
-        rightBottomAnchor.setPreferredSize(new java.awt.Dimension(12, 12));
-
-        revisionsToCompareList.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        revisionListScrollPane.setViewportView(revisionsToCompareList);
+        buttonPanel.add(compareToWorkfileButton);
 
         compareToFileButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         compareToFileButton.setText("Compare to file...");
@@ -128,77 +172,24 @@ public class CompareRevisionsDialog extends AbstractQWinCommandDialog implements
                 compareToFileButtonActionPerformed(evt);
             }
         });
+        buttonPanel.add(compareToFileButton);
 
-        revision1CommitMessageLabel.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
-        revision1CommitMessageLabel.setText("First revision commit message:");
+        closeButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        closeButton.setText("Close");
+        closeButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                closeButtonActionPerformed(evt);
+            }
+        });
+        buttonPanel.add(closeButton);
 
-        revision1CommitMessageTextArea.setColumns(20);
-        revision1CommitMessageTextArea.setLineWrap(true);
-        revision1CommitMessageTextArea.setRows(5);
-        revision1CommitMessageTextArea.setWrapStyleWord(true);
-        jScrollPane1.setViewportView(revision1CommitMessageTextArea);
+        parentPanel.add(buttonPanel, java.awt.BorderLayout.CENTER);
 
-        revision2CommitMessageLabel.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
-        revision2CommitMessageLabel.setText("Second revision commit message:");
-
-        revision2CommitMessageTextArea.setColumns(20);
-        revision2CommitMessageTextArea.setLineWrap(true);
-        revision2CommitMessageTextArea.setRows(5);
-        revision2CommitMessageTextArea.setWrapStyleWord(true);
-        jScrollPane2.setViewportView(revision2CommitMessageTextArea);
-
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .addContainerGap()
-                .add(revision1CommitMessageLabel))
-            .add(layout.createSequentialGroup()
-                .addContainerGap()
-                .add(revision2CommitMessageLabel))
-            .add(layout.createSequentialGroup()
-                .add(12, 12, 12)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(jScrollPane2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 419, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(revisionsToCompareLabel)
-                    .add(layout.createSequentialGroup()
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                            .add(layout.createSequentialGroup()
-                                .add(compareToWorkfileButton)
-                                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .add(compareToFileButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 143, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(18, 18, 18)
-                                .add(closeButton))
-                            .add(revisionListScrollPane)
-                            .add(jScrollPane1))
-                        .add(28, 28, 28)
-                        .add(rightBottomAnchor, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(12, 12, 12)
-                .add(revisionsToCompareLabel)
-                .add(4, 4, 4)
-                .add(revisionListScrollPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 110, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(revision1CommitMessageLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(rightBottomAnchor, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(jScrollPane1, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 53, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 14, Short.MAX_VALUE)
-                .add(revision2CommitMessageLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-                .add(jScrollPane2, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 59, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(compareToWorkfileButton)
-                    .add(closeButton)
-                    .add(compareToFileButton))
-                .add(67, 67, 67))
-        );
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -347,18 +338,27 @@ public class CompareRevisionsDialog extends AbstractQWinCommandDialog implements
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
+    private javax.swing.JPanel buttonPanel;
     private javax.swing.JButton closeButton;
     private javax.swing.JButton compareToFileButton;
     private javax.swing.JButton compareToWorkfileButton;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JPanel leftSpacerPanel;
+    private javax.swing.JPanel parentPanel;
     private javax.swing.JLabel revision1CommitMessageLabel;
+    private javax.swing.JPanel revision1CommitMessagePanel;
     private javax.swing.JTextArea revision1CommitMessageTextArea;
+    private javax.swing.JScrollPane revision1ScrollPane;
     private javax.swing.JLabel revision2CommitMessageLabel;
+    private javax.swing.JPanel revision2CommitMessagePanel;
     private javax.swing.JTextArea revision2CommitMessageTextArea;
+    private javax.swing.JScrollPane revision2ScrollPane;
+    private javax.swing.JPanel revisionInfoPanel;
     private javax.swing.JScrollPane revisionListScrollPane;
     private javax.swing.JLabel revisionsToCompareLabel;
     private javax.swing.JList revisionsToCompareList;
-    private javax.swing.JLabel rightBottomAnchor;
+    private javax.swing.JPanel revisionsToComparePanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 }

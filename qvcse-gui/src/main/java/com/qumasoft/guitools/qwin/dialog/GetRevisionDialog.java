@@ -1,4 +1,4 @@
-/*   Copyright 2004-2014 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -55,92 +55,164 @@ public class GetRevisionDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
+        parentPanel = new javax.swing.JPanel();
+        innerParentPanel = new javax.swing.JPanel();
+        revisionToGetPanel = new javax.swing.JPanel();
         revisionToGetLabel = new javax.swing.JLabel();
         revisionToGetComboBox = new javax.swing.JComboBox();
         overwriteWorkfileComboBox = new javax.swing.JComboBox();
         timestampComboBox = new javax.swing.JComboBox();
+        okCancelButtonPanel = new javax.swing.JPanel();
         okButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
 
         setTitle("Get Revision");
+        setMaximumSize(new java.awt.Dimension(2147483647, 500));
+        setMinimumSize(new java.awt.Dimension(800, 325));
         setName("get dialog"); // NOI18N
-        setResizable(false);
+        setPreferredSize(new java.awt.Dimension(800, 325));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
+
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        innerParentPanel.setLayout(new javax.swing.BoxLayout(innerParentPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        revisionToGetPanel.setMaximumSize(new java.awt.Dimension(2147483647, 75));
+        revisionToGetPanel.setMinimumSize(new java.awt.Dimension(144, 75));
+        revisionToGetPanel.setPreferredSize(new java.awt.Dimension(212, 75));
+        revisionToGetPanel.setLayout(new java.awt.BorderLayout());
+
         revisionToGetLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         revisionToGetLabel.setText("Revision to get:");
         revisionToGetLabel.setToolTipText("");
+        revisionToGetPanel.add(revisionToGetLabel, java.awt.BorderLayout.NORTH);
 
         revisionToGetComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         revisionToGetComboBox.setMaximumRowCount(10);
         revisionToGetComboBox.setToolTipText("Select the revision to get");
+        revisionToGetPanel.add(revisionToGetComboBox, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(revisionToGetPanel);
 
         overwriteWorkfileComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         overwriteWorkfileComboBox.setMaximumRowCount(10);
         overwriteWorkfileComboBox.setToolTipText("");
+        overwriteWorkfileComboBox.setMaximumSize(new java.awt.Dimension(32767, 40));
+        overwriteWorkfileComboBox.setMinimumSize(new java.awt.Dimension(144, 40));
+        overwriteWorkfileComboBox.setPreferredSize(new java.awt.Dimension(144, 40));
+        innerParentPanel.add(overwriteWorkfileComboBox);
 
         timestampComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        timestampComboBox.setMaximumSize(new java.awt.Dimension(32767, 40));
+        timestampComboBox.setMinimumSize(new java.awt.Dimension(144, 40));
+        timestampComboBox.setPreferredSize(new java.awt.Dimension(144, 40));
+        innerParentPanel.add(timestampComboBox);
+
+        parentPanel.add(innerParentPanel, java.awt.BorderLayout.CENTER);
 
         okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         okButton.setText("   OK   ");
-        okButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        okButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        okButton.setPreferredSize(new java.awt.Dimension(80, 25));
+        okButton.setMaximumSize(new java.awt.Dimension(130, 35));
+        okButton.setMinimumSize(new java.awt.Dimension(130, 35));
+        okButton.setPreferredSize(new java.awt.Dimension(130, 35));
         okButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 okButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(okButton);
 
         cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cancelButton.setText("Cancel");
-        cancelButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setPreferredSize(new java.awt.Dimension(80, 25));
+        cancelButton.setMaximumSize(new java.awt.Dimension(130, 35));
+        cancelButton.setMinimumSize(new java.awt.Dimension(130, 35));
+        cancelButton.setPreferredSize(new java.awt.Dimension(130, 35));
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cancelButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(cancelButton);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(10, 10, 10)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(revisionToGetLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 320, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(revisionToGetComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 350, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(overwriteWorkfileComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 350, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(timestampComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 350, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(layout.createSequentialGroup()
-                        .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .add(148, 148, 148)
-                        .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(12, 12, 12)
-                .add(revisionToGetLabel)
-                .add(4, 4, 4)
-                .add(revisionToGetComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(3, 3, 3)
-                .add(overwriteWorkfileComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(3, 3, 3)
-                .add(timestampComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(122, 122, 122)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(30, Short.MAX_VALUE))
-        );
+        parentPanel.add(okCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -222,11 +294,19 @@ public class GetRevisionDialog extends AbstractQWinCommandDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
+    private javax.swing.JPanel innerParentPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel okCancelButtonPanel;
     private javax.swing.JComboBox overwriteWorkfileComboBox;
+    private javax.swing.JPanel parentPanel;
     private javax.swing.JComboBox revisionToGetComboBox;
     private javax.swing.JLabel revisionToGetLabel;
+    private javax.swing.JPanel revisionToGetPanel;
+    private javax.swing.JPanel rightSpacerPanel;
     private javax.swing.JComboBox timestampComboBox;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 }

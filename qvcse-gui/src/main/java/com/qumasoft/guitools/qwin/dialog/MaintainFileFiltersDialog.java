@@ -1,4 +1,4 @@
-/*   Copyright 2004-2025 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -15,8 +15,10 @@
 package com.qumasoft.guitools.qwin.dialog;
 
 import com.qumasoft.guitools.qwin.FilterCollection;
+import com.qumasoft.guitools.qwin.QWinFrame;
 import com.qumasoft.guitools.qwin.filefilter.FileFilterInterface;
 import com.qumasoft.guitools.qwin.filefilter.FilterFactory;
+import java.awt.Font;
 import javax.swing.JOptionPane;
 
 /**
@@ -29,6 +31,7 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
     private final java.awt.Frame parentFrame;
     private FilterCollection selectedCollection;
     private boolean isOKFlag;
+    private Font font;
 
     /**
      * Create a maintain file filters dialog.
@@ -39,6 +42,8 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
     public MaintainFileFiltersDialog(String serverName, java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         parentFrame = parent;
+        int fontSize = QWinFrame.getQWinFrame().getFontSize() + 1;
+        font = QWinFrame.getQWinFrame().getFont(fontSize);
         initComponents();
         getRootPane().setDefaultButton(okButton);
         filterCollectionNamesComboBox.setModel(new FileFiltersMutableComboModel(serverName));
@@ -54,35 +59,74 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        filterCollectionNamesPanel = new javax.swing.JPanel();
+        filterCollectionCombBoxPanel = new javax.swing.JPanel();
+        filterCollectionLabel = new javax.swing.JLabel();
+        filterCollectionNamesComboBox = new javax.swing.JComboBox();
+        filterCollectionNameButtonsPanel = new javax.swing.JPanel();
         newCollectionButton = new javax.swing.JButton();
         copyToButton = new javax.swing.JButton();
         deleteButton = new javax.swing.JButton();
-        okButton = new javax.swing.JButton();
-        cancelButton = new javax.swing.JButton();
-        filterCollectionLabel = new javax.swing.JLabel();
-        filterCollectionNamesComboBox = new javax.swing.JComboBox();
         filterCollectionPanel = new javax.swing.JPanel();
-        filterDataTextArea = new javax.swing.JTextArea();
-        filterDataLabel = new javax.swing.JLabel();
+        associatedWithPanel = new javax.swing.JPanel();
+        associatedProjectNameLabel = new javax.swing.JLabel();
+        associatedProjectNameValueLabel = new javax.swing.JLabel();
+        filtersInThisCollectionPanel = new javax.swing.JPanel();
         filtersInCollectionLabel = new javax.swing.JLabel();
+        filtersCollectionListScrollPane = new javax.swing.JScrollPane();
+        filtersCollectionList = new javax.swing.JList();
+        addEditRemoveButtonPanel = new javax.swing.JPanel();
+        aerInnerButtonPanel = new javax.swing.JPanel();
         addButton = new javax.swing.JButton();
         editButton = new javax.swing.JButton();
         removeButton = new javax.swing.JButton();
+        filterDataPanel = new javax.swing.JPanel();
+        dataPanel = new javax.swing.JPanel();
+        filterDataLabel = new javax.swing.JLabel();
+        filterDataTextArea = new javax.swing.JTextArea();
+        andOrPanel = new javax.swing.JPanel();
         isANDLabel = new javax.swing.JLabel();
         isAND_ORTextArea = new javax.swing.JTextArea();
-        associatedProjectNameLabel = new javax.swing.JLabel();
-        associatedProjectNameValueLabel = new javax.swing.JLabel();
-        filtersCollectionListScrollPane = new javax.swing.JScrollPane();
-        filtersCollectionList = new javax.swing.JList();
+        bottomButtonPanel = new javax.swing.JPanel();
+        okButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setTitle("Maintain Filter Collections");
+        setMinimumSize(new java.awt.Dimension(650, 650));
         setModal(true);
-        setResizable(false);
+        setPreferredSize(new java.awt.Dimension(650, 650));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
+
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        filterCollectionNamesPanel.setLayout(new java.awt.BorderLayout());
+
+        filterCollectionCombBoxPanel.setLayout(new java.awt.BorderLayout());
+
+        filterCollectionLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        filterCollectionLabel.setText("Filter Collection Name:");
+        filterCollectionCombBoxPanel.add(filterCollectionLabel, java.awt.BorderLayout.NORTH);
+
+        filterCollectionNamesComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        filterCollectionNamesComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                filterCollectionNamesComboBoxActionPerformed(evt);
+            }
+        });
+        filterCollectionCombBoxPanel.add(filterCollectionNamesComboBox, java.awt.BorderLayout.SOUTH);
+
+        filterCollectionNamesPanel.add(filterCollectionCombBoxPanel, java.awt.BorderLayout.NORTH);
+
+        filterCollectionNameButtonsPanel.setLayout(new javax.swing.BoxLayout(filterCollectionNameButtonsPanel, javax.swing.BoxLayout.Y_AXIS));
 
         newCollectionButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         newCollectionButton.setText("New Collection...");
@@ -92,6 +136,7 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
                 newCollectionButtonActionPerformed(evt);
             }
         });
+        filterCollectionNameButtonsPanel.add(newCollectionButton);
 
         copyToButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         copyToButton.setText("Copy Collection...");
@@ -102,6 +147,7 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
                 copyToButtonActionPerformed(evt);
             }
         });
+        filterCollectionNameButtonsPanel.add(copyToButton);
 
         deleteButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         deleteButton.setText("Delete Collection...");
@@ -111,97 +157,33 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
                 deleteButtonActionPerformed(evt);
             }
         });
+        filterCollectionNameButtonsPanel.add(deleteButton);
 
-        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        okButton.setText("   OK   ");
-        okButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        okButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        okButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        okButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                okButtonActionPerformed(evt);
-            }
-        });
+        filterCollectionNamesPanel.add(filterCollectionNameButtonsPanel, java.awt.BorderLayout.EAST);
 
-        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        cancelButton.setText("Cancel");
-        cancelButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        cancelButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cancelButtonActionPerformed(evt);
-            }
-        });
+        parentPanel.add(filterCollectionNamesPanel, java.awt.BorderLayout.NORTH);
 
-        filterCollectionLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        filterCollectionLabel.setText("Filter Collection Name:");
+        filterCollectionPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filter Collection", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, font));
+        filterCollectionPanel.setLayout(new java.awt.BorderLayout());
 
-        filterCollectionNamesComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        filterCollectionNamesComboBox.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                filterCollectionNamesComboBoxActionPerformed(evt);
-            }
-        });
-
-        filterCollectionPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Filter Collection", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Arial", 0, 12))); // NOI18N
-
-        filterDataTextArea.setEditable(false);
-        filterDataTextArea.setBackground(new java.awt.Color(204, 204, 204));
-        filterDataTextArea.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        filterDataTextArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        filterDataTextArea.setMaximumSize(new java.awt.Dimension(2, 17));
-
-        filterDataLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        filterDataLabel.setLabelFor(filterDataTextArea);
-        filterDataLabel.setText("Filter Data:");
-
-        filtersInCollectionLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        filtersInCollectionLabel.setText("Filters in this collection:");
-
-        addButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        addButton.setText("Add...");
-        addButton.setToolTipText("Add filter type to filter collection");
-        addButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                addButtonActionPerformed(evt);
-            }
-        });
-
-        editButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        editButton.setText("Edit...");
-        editButton.setToolTipText("Edit the selected filter");
-        editButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                editButtonActionPerformed(evt);
-            }
-        });
-
-        removeButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        removeButton.setText("Remove");
-        removeButton.setToolTipText("Remove selected filter type from filter collection");
-        removeButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                removeButtonActionPerformed(evt);
-            }
-        });
-
-        isANDLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        isANDLabel.setLabelFor(isAND_ORTextArea);
-        isANDLabel.setText("AND/OR:");
-
-        isAND_ORTextArea.setEditable(false);
-        isAND_ORTextArea.setBackground(new java.awt.Color(204, 204, 204));
-        isAND_ORTextArea.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        isAND_ORTextArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        isAND_ORTextArea.setMaximumSize(new java.awt.Dimension(2, 17));
+        associatedWithPanel.setLayout(new javax.swing.BoxLayout(associatedWithPanel, javax.swing.BoxLayout.X_AXIS));
 
         associatedProjectNameLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         associatedProjectNameLabel.setText("Associated with project:");
+        associatedWithPanel.add(associatedProjectNameLabel);
 
         associatedProjectNameValueLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         associatedProjectNameValueLabel.setText("Test");
         associatedProjectNameValueLabel.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        associatedWithPanel.add(associatedProjectNameValueLabel);
+
+        filterCollectionPanel.add(associatedWithPanel, java.awt.BorderLayout.NORTH);
+
+        filtersInThisCollectionPanel.setLayout(new java.awt.BorderLayout());
+
+        filtersInCollectionLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        filtersInCollectionLabel.setText("Filters in this collection:");
+        filtersInThisCollectionPanel.add(filtersInCollectionLabel, java.awt.BorderLayout.NORTH);
 
         filtersCollectionList.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         filtersCollectionList.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -216,114 +198,217 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
         });
         filtersCollectionListScrollPane.setViewportView(filtersCollectionList);
 
-        org.jdesktop.layout.GroupLayout filterCollectionPanelLayout = new org.jdesktop.layout.GroupLayout(filterCollectionPanel);
-        filterCollectionPanel.setLayout(filterCollectionPanelLayout);
-        filterCollectionPanelLayout.setHorizontalGroup(
-            filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(filterCollectionPanelLayout.createSequentialGroup()
-                .add(14, 14, 14)
-                .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(filterCollectionPanelLayout.createSequentialGroup()
-                        .add(associatedProjectNameLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 184, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                        .add(associatedProjectNameValueLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 270, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                    .add(filterCollectionPanelLayout.createSequentialGroup()
-                        .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, filtersInCollectionLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, filtersCollectionListScrollPane, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 320, Short.MAX_VALUE))
-                        .add(20, 20, 20)
-                        .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                            .add(addButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 120, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                            .add(editButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 120, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                            .add(removeButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 120, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                    .add(filterCollectionPanelLayout.createSequentialGroup()
-                        .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                            .add(filterDataLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(filterDataTextArea, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 230, Short.MAX_VALUE))
-                        .add(20, 20, 20)
-                        .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                            .add(isAND_ORTextArea, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                            .add(org.jdesktop.layout.GroupLayout.TRAILING, isANDLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 80, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))))
-                .add(14, 14, 14))
+        filtersInThisCollectionPanel.add(filtersCollectionListScrollPane, java.awt.BorderLayout.CENTER);
+
+        filterCollectionPanel.add(filtersInThisCollectionPanel, java.awt.BorderLayout.CENTER);
+
+        addEditRemoveButtonPanel.setMinimumSize(new java.awt.Dimension(150, 348));
+        addEditRemoveButtonPanel.setPreferredSize(new java.awt.Dimension(150, 348));
+
+        aerInnerButtonPanel.setLayout(new javax.swing.BoxLayout(aerInnerButtonPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        addButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        addButton.setText("Add...");
+        addButton.setToolTipText("Add filter type to filter collection");
+        addButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addButtonActionPerformed(evt);
+            }
+        });
+        aerInnerButtonPanel.add(addButton);
+
+        editButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        editButton.setText("Edit...");
+        editButton.setToolTipText("Edit the selected filter");
+        editButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                editButtonActionPerformed(evt);
+            }
+        });
+        aerInnerButtonPanel.add(editButton);
+
+        removeButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        removeButton.setText("Remove");
+        removeButton.setToolTipText("Remove selected filter type from filter collection");
+        removeButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                removeButtonActionPerformed(evt);
+            }
+        });
+        aerInnerButtonPanel.add(removeButton);
+
+        org.jdesktop.layout.GroupLayout addEditRemoveButtonPanelLayout = new org.jdesktop.layout.GroupLayout(addEditRemoveButtonPanel);
+        addEditRemoveButtonPanel.setLayout(addEditRemoveButtonPanelLayout);
+        addEditRemoveButtonPanelLayout.setHorizontalGroup(
+            addEditRemoveButtonPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 150, Short.MAX_VALUE)
+            .add(addEditRemoveButtonPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                .add(addEditRemoveButtonPanelLayout.createSequentialGroup()
+                    .add(0, 0, Short.MAX_VALUE)
+                    .add(aerInnerButtonPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE)))
         );
-        filterCollectionPanelLayout.setVerticalGroup(
-            filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(filterCollectionPanelLayout.createSequentialGroup()
-                .add(10, 10, 10)
-                .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(associatedProjectNameValueLabel)
-                    .add(associatedProjectNameLabel))
-                .add(12, 12, 12)
-                .add(filtersInCollectionLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(filtersCollectionListScrollPane, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 90, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(filterCollectionPanelLayout.createSequentialGroup()
-                        .add(addButton)
-                        .add(1, 1, 1)
-                        .add(editButton)
-                        .add(1, 1, 1)
-                        .add(removeButton)))
-                .add(10, 10, 10)
-                .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(isANDLabel)
-                    .add(filterDataLabel))
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(filterCollectionPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(filterDataTextArea, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(isAND_ORTextArea, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
+        addEditRemoveButtonPanelLayout.setVerticalGroup(
+            addEditRemoveButtonPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 348, Short.MAX_VALUE)
+            .add(addEditRemoveButtonPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+                .add(addEditRemoveButtonPanelLayout.createSequentialGroup()
+                    .add(0, 0, Short.MAX_VALUE)
+                    .add(aerInnerButtonPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                    .add(0, 0, Short.MAX_VALUE)))
         );
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(layout.createSequentialGroup()
-                        .add(366, 366, 366)
-                        .add(copyToButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 150, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                    .add(layout.createSequentialGroup()
-                        .add(366, 366, 366)
-                        .add(deleteButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 150, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                    .add(layout.createSequentialGroup()
-                        .add(10, 10, 10)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                            .add(layout.createSequentialGroup()
-                                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, filterCollectionPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                    .add(layout.createSequentialGroup()
-                        .add(12, 12, 12)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, filterCollectionLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(org.jdesktop.layout.GroupLayout.LEADING, filterCollectionNamesComboBox, 0, 350, Short.MAX_VALUE))
-                        .add(4, 4, 4)
-                        .add(newCollectionButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 150, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(11, Short.MAX_VALUE))
+        filterCollectionPanel.add(addEditRemoveButtonPanel, java.awt.BorderLayout.EAST);
+
+        filterDataPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 5));
+
+        dataPanel.setMaximumSize(new java.awt.Dimension(124, 60));
+        dataPanel.setMinimumSize(new java.awt.Dimension(124, 60));
+        dataPanel.setPreferredSize(new java.awt.Dimension(124, 60));
+        dataPanel.setLayout(new java.awt.BorderLayout());
+
+        filterDataLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        filterDataLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        filterDataLabel.setLabelFor(filterDataTextArea);
+        filterDataLabel.setText("Filter Data:");
+        filterDataLabel.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        filterDataLabel.setMaximumSize(new java.awt.Dimension(100, 25));
+        filterDataLabel.setMinimumSize(new java.awt.Dimension(100, 25));
+        filterDataLabel.setPreferredSize(new java.awt.Dimension(100, 25));
+        dataPanel.add(filterDataLabel, java.awt.BorderLayout.NORTH);
+
+        filterDataTextArea.setEditable(false);
+        filterDataTextArea.setBackground(new java.awt.Color(204, 204, 204));
+        filterDataTextArea.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        filterDataTextArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        filterDataTextArea.setMaximumSize(new java.awt.Dimension(124, 30));
+        filterDataTextArea.setMinimumSize(new java.awt.Dimension(124, 30));
+        filterDataTextArea.setPreferredSize(new java.awt.Dimension(124, 30));
+        dataPanel.add(filterDataTextArea, java.awt.BorderLayout.SOUTH);
+
+        filterDataPanel.add(dataPanel);
+
+        andOrPanel.setMaximumSize(new java.awt.Dimension(124, 60));
+        andOrPanel.setMinimumSize(new java.awt.Dimension(124, 60));
+        andOrPanel.setPreferredSize(new java.awt.Dimension(124, 60));
+        andOrPanel.setLayout(new java.awt.BorderLayout());
+
+        isANDLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        isANDLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        isANDLabel.setLabelFor(isAND_ORTextArea);
+        isANDLabel.setText("AND/OR:");
+        isANDLabel.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        isANDLabel.setMaximumSize(new java.awt.Dimension(100, 25));
+        isANDLabel.setMinimumSize(new java.awt.Dimension(100, 25));
+        isANDLabel.setPreferredSize(new java.awt.Dimension(100, 25));
+        andOrPanel.add(isANDLabel, java.awt.BorderLayout.NORTH);
+
+        isAND_ORTextArea.setEditable(false);
+        isAND_ORTextArea.setBackground(new java.awt.Color(204, 204, 204));
+        isAND_ORTextArea.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        isAND_ORTextArea.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        isAND_ORTextArea.setMaximumSize(new java.awt.Dimension(124, 30));
+        isAND_ORTextArea.setMinimumSize(new java.awt.Dimension(124, 30));
+        isAND_ORTextArea.setPreferredSize(new java.awt.Dimension(124, 30));
+        andOrPanel.add(isAND_ORTextArea, java.awt.BorderLayout.SOUTH);
+
+        filterDataPanel.add(andOrPanel);
+
+        filterCollectionPanel.add(filterDataPanel, java.awt.BorderLayout.SOUTH);
+
+        parentPanel.add(filterCollectionPanel, java.awt.BorderLayout.CENTER);
+
+        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        okButton.setText("   OK   ");
+        okButton.setMaximumSize(new java.awt.Dimension(120, 30));
+        okButton.setMinimumSize(new java.awt.Dimension(120, 30));
+        okButton.setPreferredSize(new java.awt.Dimension(120, 30));
+        okButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                okButtonActionPerformed(evt);
+            }
+        });
+        bottomButtonPanel.add(okButton);
+
+        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cancelButton.setText("Cancel");
+        cancelButton.setMaximumSize(new java.awt.Dimension(120, 30));
+        cancelButton.setMinimumSize(new java.awt.Dimension(120, 30));
+        cancelButton.setPreferredSize(new java.awt.Dimension(120, 30));
+        cancelButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cancelButtonActionPerformed(evt);
+            }
+        });
+        bottomButtonPanel.add(cancelButton);
+
+        parentPanel.add(bottomButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 1683, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(12, 12, 12)
-                .add(filterCollectionLabel)
-                .add(4, 4, 4)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(filterCollectionNamesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(newCollectionButton))
-                .add(1, 1, 1)
-                .add(copyToButton)
-                .add(1, 1, 1)
-                .add(deleteButton)
-                .add(11, 11, 11)
-                .add(filterCollectionPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(10, 10, 10)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                    .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(27, Short.MAX_VALUE))
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 1683, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -532,24 +617,40 @@ public class MaintainFileFiltersDialog extends AbstractQWinCommandDialog {
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addButton;
+    private javax.swing.JPanel addEditRemoveButtonPanel;
+    private javax.swing.JPanel aerInnerButtonPanel;
+    private javax.swing.JPanel andOrPanel;
     private javax.swing.JLabel associatedProjectNameLabel;
     private javax.swing.JLabel associatedProjectNameValueLabel;
+    private javax.swing.JPanel associatedWithPanel;
+    private javax.swing.JPanel bottomButtonPanel;
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
     private javax.swing.JButton copyToButton;
+    private javax.swing.JPanel dataPanel;
     private javax.swing.JButton deleteButton;
     private javax.swing.JButton editButton;
+    private javax.swing.JPanel filterCollectionCombBoxPanel;
     private javax.swing.JLabel filterCollectionLabel;
+    private javax.swing.JPanel filterCollectionNameButtonsPanel;
     private javax.swing.JComboBox filterCollectionNamesComboBox;
+    private javax.swing.JPanel filterCollectionNamesPanel;
     private javax.swing.JPanel filterCollectionPanel;
     private javax.swing.JLabel filterDataLabel;
+    private javax.swing.JPanel filterDataPanel;
     private javax.swing.JTextArea filterDataTextArea;
     private javax.swing.JList filtersCollectionList;
     private javax.swing.JScrollPane filtersCollectionListScrollPane;
     private javax.swing.JLabel filtersInCollectionLabel;
+    private javax.swing.JPanel filtersInThisCollectionPanel;
     private javax.swing.JLabel isANDLabel;
     private javax.swing.JTextArea isAND_ORTextArea;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton newCollectionButton;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel parentPanel;
     private javax.swing.JButton removeButton;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 }

@@ -1,4 +1,4 @@
-/*   Copyright 2004-2014 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -27,8 +27,6 @@ import java.awt.Font;
 public abstract class AbstractQWinCommandDialog extends AbstractQVCSCommandDialog {
     private static final long serialVersionUID = -1119151311825976492L;
 
-    private static final int MAXIMUM_DIALOG_FONT_SIZE = 14;
-
     /**
      * Creates a new instance of AbstractQVCSCommandDialog.
      *
@@ -45,10 +43,24 @@ public abstract class AbstractQWinCommandDialog extends AbstractQVCSCommandDialo
     public void setFont() {
         // Limit the maximum font size we use for this dialog.
         int fontSize = QWinFrame.getQWinFrame().getFontSize() + 1;
-        if (fontSize > MAXIMUM_DIALOG_FONT_SIZE) {
-            fontSize = MAXIMUM_DIALOG_FONT_SIZE;
-        }
+
         Font font = QWinFrame.getQWinFrame().getFont(fontSize);
+        Component[] components = getContentPane().getComponents();
+        for (Component component : components) {
+            component.setFont(font);
+            if (component instanceof Container) {
+                Container container = (Container) component;
+                setContentsFont(font, container);
+            }
+        }
+    }
+
+    /**
+     * Set the font for the controls of the dialog to be larger (or smaller) based on the current setting for the application.
+     * @param font the font to set.
+     */
+    @Override
+    public void setFont(Font font) {
         Component[] components = getContentPane().getComponents();
         for (Component component : components) {
             component.setFont(font);

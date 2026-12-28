@@ -1,4 +1,4 @@
-/*   Copyright 2004-2019 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -14,12 +14,14 @@
  */
 package com.qumasoft.guitools.merge;
 
+import com.qumasoft.guitools.qwin.QWinFrame;
 import com.qumasoft.qvcslib.QVCSRuntimeException;
 import com.qumasoft.qvcslib.QumaAssert;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -40,6 +42,7 @@ import javax.swing.border.EmptyBorder;
 public class DescendentFileContentsList extends JList<MergedDescendentFileContentRow> {
     private static final long serialVersionUID = 6832787751335861590L;
     private static final int NUMBER_WIDTH = 70;
+    private static final int RIGHT_BORDER = 10;
     private final ImageIcon emptyIcon;
     private final ImageIcon currentDiffMarkerIcon;
     private int maximumContentWidth = 0;
@@ -73,21 +76,20 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
 
         private MergedDescendentFileContentRow mergedDescendentContentRow;
         private final JLabel lineNumber;
-        private final JList list;
         private final JCheckBox privateDoNothingCheckBox;
 
         CellRenderer(JList lst) {
             super();
             this.privateDoNothingCheckBox = new JCheckBox();
             this.lineNumber = new JLabel();
-            list = lst;
             setLayout(new BorderLayout(0, 0));
             lineNumber.setForeground(ColorManager.getNormalColor());
             lineNumber.setHorizontalTextPosition(SwingConstants.RIGHT);
             lineNumber.setHorizontalAlignment(SwingConstants.RIGHT);
-            // <editor-fold>
-            rowHeight = list.getFont().getSize() + 5;
-            // </editor-fold>
+            int fontSize = QWinFrame.getQWinFrame().getFontSize();
+            Font font = QWinFrame.getQWinFrame().getFont(fontSize);
+            FontMetrics fm = lst.getFontMetrics(font);
+            rowHeight = fm.getHeight() + 1;
             lineNumber.setPreferredSize(new Dimension(NUMBER_WIDTH, rowHeight));
             lineNumber.setOpaque(true);
             privateDoNothingCheckBox.setEnabled(true);
@@ -98,7 +100,7 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
         @Override
         public java.awt.Component getListCellRendererComponent(JList list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
             JPanel lineNumberPanel = new JPanel();
-            lineNumberPanel.setBorder(new EmptyBorder(0, 0, 0, 10));
+            lineNumberPanel.setBorder(new EmptyBorder(0, 0, 0, RIGHT_BORDER));
             lineNumberPanel.setLayout(new BorderLayout(0, 0));
             JPanel checkBoxPanel = new JPanel();
             checkBoxPanel.setLayout(new GridLayout(1, 1, 0, 0));
@@ -114,7 +116,7 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
             EditInfo editInfo = null;
             int currentWidth;
             switch (fileIndex) {
-                case 0: // Working on the merged result (a.k.a the ancestor file).
+                case 0 -> { // Working on the merged result (a.k.a the ancestor file).
                     lineNumber.setText("");
                     if ((mergedDescendentContentRow.getFirstDecendentEditInfo() != null)
                             && (mergedDescendentContentRow.getFirstDecendentEditInfo().getCheckBox().isSelected())) {
@@ -149,8 +151,8 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
                             bkColor = list.getBackground();
                         }
                     }
-                    break;
-                case 1: // Working on the first decendent file...
+                }
+                case 1 -> { // Working on the first decendent file...
                     if (mergedDescendentContentRow.getFirstDecendentRowType() == MergedDescendentFileContentRow.ROWTYPE_DELETE) {
                         mergedDescendentContentRow.setForeground(ColorManager.getDeleteForegroundColor());
                         bkColor = ColorManager.getChangeBackgroundColor();
@@ -183,8 +185,8 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
                     }
                     showOverlapFlag = mergedDescendentContentRow.getOverlapFlag();
                     editInfo = mergedDescendentContentRow.getFirstDecendentEditInfo();
-                    break;
-                case 2: // Working on the second decendent file...
+                }
+                case 2 -> { // Working on the second decendent file...
                     if (mergedDescendentContentRow.getSecondDecendentRowType() == MergedDescendentFileContentRow.ROWTYPE_DELETE) {
                         mergedDescendentContentRow.setForeground(ColorManager.getDeleteForegroundColor());
                         bkColor = ColorManager.getChangeBackgroundColor();
@@ -222,9 +224,8 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
                     }
                     showOverlapFlag = mergedDescendentContentRow.getOverlapFlag();
                     editInfo = mergedDescendentContentRow.getSecondDecendentEditInfo();
-                    break;
-                default:
-                    throw new QVCSRuntimeException("Internal error -- illegal file index");
+                }
+                default -> throw new QVCSRuntimeException("Internal error -- illegal file index");
             }
             if (index == parentFrame.getCurrentRowIndex()) {
                 lineNumber.setIcon(currentDiffMarkerIcon);
@@ -331,7 +332,7 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
                         if (editInfo.getCheckBox().isSelected()) {
                             editInfo.getCheckBox().setSelected(false);
                         } else {
-                            if (isOverLapDetected(row) == false) {
+                            if (!isOverLapDetected(row)) {
                                 editInfo.getCheckBox().setSelected(true);
                             } else {
                                 JOptionPane.showMessageDialog(parentFrame, "In an overlap region, you can choose an edit from only one file!", "Collision Area!", JOptionPane.INFORMATION_MESSAGE);
@@ -347,7 +348,7 @@ public class DescendentFileContentsList extends JList<MergedDescendentFileConten
                         if (editInfo.getCheckBox().isSelected()) {
                             editInfo.getCheckBox().setSelected(false);
                         } else {
-                            if (isOverLapDetected(row) == false) {
+                            if (!isOverLapDetected(row)) {
                                 editInfo.getCheckBox().setSelected(true);
                             } else {
                                 JOptionPane.showMessageDialog(parentFrame, "In an overlap region, you can choose an edit from only one file!", "Collision Area!", JOptionPane.INFORMATION_MESSAGE);

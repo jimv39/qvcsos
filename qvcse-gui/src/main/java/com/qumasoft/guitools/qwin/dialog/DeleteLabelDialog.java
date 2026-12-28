@@ -42,8 +42,10 @@ public class DeleteLabelDialog extends AbstractQWinCommandDialog {
         deleteLabelOperation = operation;
         existingLabelList = qWin.getLabelsList();
         initComponents();
-        getRootPane().setDefaultButton(okButton);
+        getRootPane().setDefaultButton(deleteButton);
         populateComponents();
+        setFont();
+        center();
     }
 
     /**
@@ -55,63 +57,125 @@ public class DeleteLabelDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        existingLabelsPanel = new javax.swing.JPanel();
         existingLablesLabel = new javax.swing.JLabel();
         existingLabelsScrollPane = new javax.swing.JScrollPane();
         existingLabelsList = new javax.swing.JList<>();
-        okButton = new javax.swing.JButton();
+        deleteCancelButtonPanel = new javax.swing.JPanel();
+        deleteButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Delete Label");
-        setResizable(false);
+        setMaximumSize(new java.awt.Dimension(2147483647, 600));
+        setMinimumSize(new java.awt.Dimension(500, 500));
+        setPreferredSize(new java.awt.Dimension(500, 500));
+
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        existingLabelsPanel.setMaximumSize(new java.awt.Dimension(2147483647, 214));
+        existingLabelsPanel.setMinimumSize(new java.awt.Dimension(209, 214));
+        existingLabelsPanel.setLayout(new java.awt.BorderLayout());
 
         existingLablesLabel.setText("Existing Labels:");
+        existingLabelsPanel.add(existingLablesLabel, java.awt.BorderLayout.NORTH);
 
         existingLabelsList.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         existingLabelsScrollPane.setViewportView(existingLabelsList);
 
-        okButton.setText("OK");
-        okButton.addActionListener(this::okButtonActionPerformed);
+        existingLabelsPanel.add(existingLabelsScrollPane, java.awt.BorderLayout.SOUTH);
+
+        parentPanel.add(existingLabelsPanel, java.awt.BorderLayout.NORTH);
+
+        deleteButton.setText("Delete");
+        deleteButton.addActionListener(this::deleteButtonActionPerformed);
+        deleteCancelButtonPanel.add(deleteButton);
 
         cancelButton.setText("Cancel");
         cancelButton.addActionListener(this::cancelButtonActionPerformed);
+        deleteCancelButtonPanel.add(cancelButton);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(existingLablesLabel)
-                            .addComponent(existingLabelsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 12, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(okButton)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(cancelButton)
-                        .addContainerGap())))
+        parentPanel.add(deleteCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout topSpacerPanelLayout = new javax.swing.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(existingLablesLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(existingLabelsScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 38, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(okButton)
-                    .addComponent(cancelButton))
-                .addGap(44, 44, 44))
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout leftSpacerPanelLayout = new javax.swing.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 272, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout rightSpacerPanelLayout = new javax.swing.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout bottomSpacerPanelLayout = new javax.swing.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 734, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void okButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_okButtonActionPerformed
+    private void deleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteButtonActionPerformed
         if (validateData()) {
             closeDialog(null);
             deleteLabelOperation.processDialogResult(labelText);
@@ -119,7 +183,7 @@ public class DeleteLabelDialog extends AbstractQWinCommandDialog {
             JOptionPane.showMessageDialog(QWinFrame.getQWinFrame(), "The label cannot be blank.", "Label String Required", JOptionPane.INFORMATION_MESSAGE);
         }
 
-    }//GEN-LAST:event_okButtonActionPerformed
+    }//GEN-LAST:event_deleteButtonActionPerformed
 
     private void cancelButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cancelButtonActionPerformed
         closeDialog(null);
@@ -163,10 +227,17 @@ public class DeleteLabelDialog extends AbstractQWinCommandDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
+    private javax.swing.JButton deleteButton;
+    private javax.swing.JPanel deleteCancelButtonPanel;
     private javax.swing.JList<CommonLabel> existingLabelsList;
+    private javax.swing.JPanel existingLabelsPanel;
     private javax.swing.JScrollPane existingLabelsScrollPane;
     private javax.swing.JLabel existingLablesLabel;
-    private javax.swing.JButton okButton;
+    private javax.swing.JPanel leftSpacerPanel;
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 }

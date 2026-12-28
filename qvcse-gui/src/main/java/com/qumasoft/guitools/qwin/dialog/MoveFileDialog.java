@@ -18,7 +18,9 @@ package com.qumasoft.guitools.qwin.dialog;
 import com.qumasoft.guitools.qwin.ProjectAppendedPathTableModel;
 import com.qumasoft.guitools.qwin.QWinFrame;
 import com.qumasoft.qvcslib.MergedInfoInterface;
+import java.awt.FontMetrics;
 import java.util.Set;
+import javax.swing.JTable;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.TableModel;
@@ -53,6 +55,13 @@ public class MoveFileDialog extends AbstractQWinCommandDialog implements ListSel
         getRootPane().setDefaultButton(okButton);
         appendedPathTable.getSelectionModel().addListSelectionListener(this);
         setFont();
+        int fontSize = QWinFrame.getQWinFrame().getFontSize();
+        FontMetrics fm = appendedPathTable.getFontMetrics(QWinFrame.getQWinFrame().getFont(fontSize + 1));
+        int lineHeight = fm.getHeight();
+        appendedPathTable.setRowHeight(lineHeight);
+        appendedPathTable.setShowHorizontalLines(false);
+        appendedPathTable.setShowVerticalLines(false);
+        appendedPathTable.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
         center();
     }
 
@@ -65,35 +74,106 @@ public class MoveFileDialog extends AbstractQWinCommandDialog implements ListSel
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
+        parentPanel = new javax.swing.JPanel();
         appendedPathPanel = new javax.swing.JPanel();
         appendedPathScrollPane = new javax.swing.JScrollPane();
         appendedPathTable = new javax.swing.JTable();
-        jPanel2 = new javax.swing.JPanel();
+        buttonParentPanel = new javax.swing.JPanel();
+        buttonPanel = new javax.swing.JPanel();
         okButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
+        buttonSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Move file to location...");
 
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout topSpacerPanelLayout = new javax.swing.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout leftSpacerPanelLayout = new javax.swing.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 332, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout rightSpacerPanelLayout = new javax.swing.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 332, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout bottomSpacerPanelLayout = new javax.swing.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
+
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
         appendedPathPanel.setPreferredSize(new java.awt.Dimension(800, 300));
+        appendedPathPanel.setLayout(new java.awt.BorderLayout());
+
+        appendedPathScrollPane.setNextFocusableComponent(okButton);
 
         appendedPathTable.setModel(projectAppendedPathTableModel);
+        appendedPathTable.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_LAST_COLUMN);
         appendedPathScrollPane.setViewportView(appendedPathTable);
 
-        javax.swing.GroupLayout appendedPathPanelLayout = new javax.swing.GroupLayout(appendedPathPanel);
-        appendedPathPanel.setLayout(appendedPathPanelLayout);
-        appendedPathPanelLayout.setHorizontalGroup(
-            appendedPathPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(appendedPathScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 800, Short.MAX_VALUE)
-        );
-        appendedPathPanelLayout.setVerticalGroup(
-            appendedPathPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(appendedPathScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-        );
+        appendedPathPanel.add(appendedPathScrollPane, java.awt.BorderLayout.CENTER);
 
-        getContentPane().add(appendedPathPanel, java.awt.BorderLayout.WEST);
+        parentPanel.add(appendedPathPanel, java.awt.BorderLayout.CENTER);
 
-        jPanel2.setPreferredSize(new java.awt.Dimension(100, 300));
+        buttonParentPanel.setLayout(new java.awt.BorderLayout());
+
+        buttonPanel.setMinimumSize(new java.awt.Dimension(100, 300));
+        buttonPanel.setPreferredSize(new java.awt.Dimension(100, 300));
 
         okButton.setText("OK");
         okButton.addActionListener(new java.awt.event.ActionListener() {
@@ -101,7 +181,7 @@ public class MoveFileDialog extends AbstractQWinCommandDialog implements ListSel
                 okButtonActionPerformed(evt);
             }
         });
-        jPanel2.add(okButton);
+        buttonPanel.add(okButton);
 
         cancelButton.setText("Cancel");
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
@@ -109,9 +189,30 @@ public class MoveFileDialog extends AbstractQWinCommandDialog implements ListSel
                 cancelButtonActionPerformed(evt);
             }
         });
-        jPanel2.add(cancelButton);
+        buttonPanel.add(cancelButton);
 
-        getContentPane().add(jPanel2, java.awt.BorderLayout.EAST);
+        buttonParentPanel.add(buttonPanel, java.awt.BorderLayout.EAST);
+
+        buttonSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        buttonSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        buttonSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout buttonSpacerPanelLayout = new javax.swing.GroupLayout(buttonSpacerPanel);
+        buttonSpacerPanel.setLayout(buttonSpacerPanelLayout);
+        buttonSpacerPanelLayout.setHorizontalGroup(
+            buttonSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+        buttonSpacerPanelLayout.setVerticalGroup(
+            buttonSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 332, Short.MAX_VALUE)
+        );
+
+        buttonParentPanel.add(buttonSpacerPanel, java.awt.BorderLayout.WEST);
+
+        parentPanel.add(buttonParentPanel, java.awt.BorderLayout.EAST);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -130,9 +231,16 @@ public class MoveFileDialog extends AbstractQWinCommandDialog implements ListSel
     private javax.swing.JPanel appendedPathPanel;
     private javax.swing.JScrollPane appendedPathScrollPane;
     private javax.swing.JTable appendedPathTable;
+    private javax.swing.JPanel bottomSpacerPanel;
+    private javax.swing.JPanel buttonPanel;
+    private javax.swing.JPanel buttonParentPanel;
+    private javax.swing.JPanel buttonSpacerPanel;
     private javax.swing.JButton cancelButton;
-    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 
     public String getNewAppendedPath() {

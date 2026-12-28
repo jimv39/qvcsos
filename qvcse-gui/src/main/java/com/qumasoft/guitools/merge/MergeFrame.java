@@ -1,4 +1,4 @@
-/*   Copyright 2004-2021 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -98,7 +98,6 @@ public class MergeFrame extends javax.swing.JFrame {
     private final ImageIcon applyNonCollidingEditsButtonImage;
     private final ImageIcon saveChangesButtonImage;
     private final ImageIcon saveAsButtonImage;
-    private static final int DEFAULT_FONT_SIZE = 12;
 
     /**
      * Creates new MergeFrame.
@@ -116,14 +115,24 @@ public class MergeFrame extends javax.swing.JFrame {
         this.escapeAction = new EscapeAction();
         this.viewportChangeListener = new OurViewportChangeListener();
         this.emptyString = "";
-        this.secondDecendentStatusBar = new MergeStatusBar();
-        this.firstDecendentStatusBar = new MergeStatusBar();
+        int fontSize = QWinFrame.getQWinFrame().getFontSize() + 1;
+        frameFont = QWinFrame.getQWinFrame().getFont(fontSize);
+        this.secondDecendentStatusBar = new MergeStatusBar(frameFont);
+        this.firstDecendentStatusBar = new MergeStatusBar(frameFont);
         this.frameIcon = new ImageIcon(ClassLoader.getSystemResource("images/qwin16.png"), "Quma Software, Inc.");
-        frameFont = new Font("Courier", Font.PLAIN, DEFAULT_FONT_SIZE);
         initComponents();
+
+        getContentPane().setFont(frameFont);
+
+        firstDecendentStatusBar.setFont(frameFont);
+        secondDecendentStatusBar.setFont(frameFont);
 
         m_FirstDecendentStatusPanel.add(firstDecendentStatusBar, java.awt.BorderLayout.WEST);
         m_SecondDecendentStatusPanel.add(secondDecendentStatusBar, java.awt.BorderLayout.EAST);
+
+        m_MergedResultLabel.setFont(frameFont);
+        m_LeftFileLabel.setFont(frameFont);
+        m_RightFileLabel.setFont(frameFont);
 
         javax.swing.KeyStroke keyEscape = javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_ESCAPE, 0);
         getRootPane().getInputMap(javax.swing.JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT).put(keyEscape, "EscapeKeyAction");

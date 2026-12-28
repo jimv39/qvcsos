@@ -94,7 +94,7 @@ public class OperationCheckInArchive extends OperationBaseClass {
      */
     public void processDialogResult(final List<MergedInfoInterface> mergedInfoArray, final CheckInDialog checkIn) {
         // Display the progress dialog.
-        final ProgressDialog progressMonitor = createProgressDialog("Checking in revisions to QVCS Archive", mergedInfoArray.size());
+        final ProgressDialog progressMonitor = createProgressDialog("Checking in revisions to QVCS Server", mergedInfoArray.size());
 
         Runnable worker = () -> {
             TransportProxyInterface transportProxy = null;

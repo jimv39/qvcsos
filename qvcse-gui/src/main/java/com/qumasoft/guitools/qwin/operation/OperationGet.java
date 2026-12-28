@@ -91,7 +91,7 @@ public class OperationGet extends OperationBaseClass {
      */
     public void completeOperation(final List<MergedInfoInterface> mergedInfoArray, final GetRevisionCommandArgs commandArgs) {
         // Display the progress dialog.
-        final ProgressDialog progressMonitor = createProgressDialog("Getting revisions from QVCS Archive", mergedInfoArray.size());
+        final ProgressDialog progressMonitor = createProgressDialog("Getting revisions from QVCS Server", mergedInfoArray.size());
 
         Runnable worker = () -> {
             TransportProxyInterface transportProxy = null;

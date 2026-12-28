@@ -1,4 +1,4 @@
-/*   Copyright 2004-2023 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -74,16 +74,15 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
         minutesLabel = new javax.swing.JLabel();
         ignoreHiddenDirectoriesCheckBox = new javax.swing.JCheckBox();
         appearancePanel = new javax.swing.JPanel();
+        lookAndFeelPanel = new javax.swing.JPanel();
         lookAndFeelLabel = new javax.swing.JLabel();
         lookAndFeelComboBox = new javax.swing.JComboBox();
-        subPanel = new javax.swing.JPanel();
+        checkBoxPanel = new javax.swing.JPanel();
         useColoredIconsCheckBox = new javax.swing.JCheckBox();
         useLargeToolbarButtonsCheckBox = new javax.swing.JCheckBox();
         fontSizePanel = new javax.swing.JPanel();
         fontSizeSpinner = new javax.swing.JSpinner();
         fontSizeLabel = new javax.swing.JLabel();
-        spaceLabel1 = new javax.swing.JLabel();
-        spaceLabel2 = new javax.swing.JLabel();
         utilitiesPanel = new javax.swing.JPanel();
         enableExternalVisualCompareToolCheckBox = new javax.swing.JCheckBox();
         visualCompareCommandLineLabel = new javax.swing.JLabel();
@@ -93,22 +92,17 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("User Preferences");
-        setResizable(false);
 
         generalPanel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
 
-        autoUpdateCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         autoUpdateCheckBox.setText("Auto-update every ");
         autoUpdateCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
 
-        minutesTextField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         minutesTextField.setToolTipText("Enter number of minutes between screen refreshes");
         minutesTextField.setMaximumSize(new java.awt.Dimension(14, 26));
 
-        minutesLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         minutesLabel.setText("minutes");
 
-        ignoreHiddenDirectoriesCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         ignoreHiddenDirectoriesCheckBox.setText("Ignore hidden directories.");
         ignoreHiddenDirectoriesCheckBox.setToolTipText("Ignore directories that are hidden and those that start with the '.' character.");
 
@@ -126,7 +120,7 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
                         .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                         .add(minutesLabel))
                     .add(ignoreHiddenDirectoriesCheckBox))
-                .addContainerGap(140, Short.MAX_VALUE))
+                .addContainerGap(377, Short.MAX_VALUE))
         );
         generalPanelLayout.setVerticalGroup(
             generalPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -138,75 +132,56 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
                     .add(minutesLabel))
                 .add(18, 18, 18)
                 .add(ignoreHiddenDirectoriesCheckBox)
-                .addContainerGap(128, Short.MAX_VALUE))
+                .addContainerGap(217, Short.MAX_VALUE))
         );
 
         tabbedPanel.addTab("General", generalPanel);
 
         appearancePanel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        appearancePanel.setLayout(new java.awt.BorderLayout());
 
-        lookAndFeelLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lookAndFeelPanel.setLayout(new java.awt.BorderLayout());
+
         lookAndFeelLabel.setText("Look and Feel:");
+        lookAndFeelLabel.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        lookAndFeelPanel.add(lookAndFeelLabel, java.awt.BorderLayout.NORTH);
 
-        lookAndFeelComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lookAndFeelComboBox.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                lookAndFeelComboBoxActionPerformed(evt);
+            }
+        });
+        lookAndFeelPanel.add(lookAndFeelComboBox, java.awt.BorderLayout.SOUTH);
 
-        subPanel.setLayout(new java.awt.GridLayout(3, 0));
+        appearancePanel.add(lookAndFeelPanel, java.awt.BorderLayout.NORTH);
 
-        useColoredIconsCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        checkBoxPanel.setLayout(new java.awt.BorderLayout());
+
         useColoredIconsCheckBox.setText("Use colored icons in file list");
         useColoredIconsCheckBox.setToolTipText("Enable this checkbox to use colored icons in the file list to help indicate file status");
         useColoredIconsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-        subPanel.add(useColoredIconsCheckBox);
+        checkBoxPanel.add(useColoredIconsCheckBox, java.awt.BorderLayout.NORTH);
 
-        useLargeToolbarButtonsCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         useLargeToolbarButtonsCheckBox.setText("Use large toolbar buttons");
         useLargeToolbarButtonsCheckBox.setToolTipText("Enable to use large toolbar buttons.");
-        subPanel.add(useLargeToolbarButtonsCheckBox);
+        checkBoxPanel.add(useLargeToolbarButtonsCheckBox, java.awt.BorderLayout.CENTER);
 
         fontSizePanel.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
 
         fontSizeSpinner.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        fontSizeSpinner.setModel(new javax.swing.SpinnerNumberModel(11, 8, 20, 1));
+        fontSizeSpinner.setModel(new javax.swing.SpinnerNumberModel(11, 8, 30, 1));
         fontSizePanel.add(fontSizeSpinner);
 
-        fontSizeLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         fontSizeLabel.setText("Font size");
         fontSizeLabel.setToolTipText("Change the font size for the application.");
         fontSizePanel.add(fontSizeLabel);
-        fontSizePanel.add(spaceLabel1);
-        fontSizePanel.add(spaceLabel2);
 
-        subPanel.add(fontSizePanel);
+        checkBoxPanel.add(fontSizePanel, java.awt.BorderLayout.SOUTH);
 
-        org.jdesktop.layout.GroupLayout appearancePanelLayout = new org.jdesktop.layout.GroupLayout(appearancePanel);
-        appearancePanel.setLayout(appearancePanelLayout);
-        appearancePanelLayout.setHorizontalGroup(
-            appearancePanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(appearancePanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .add(appearancePanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING, false)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, subPanel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, lookAndFeelLabel)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, lookAndFeelComboBox, 0, 360, Short.MAX_VALUE))
-                .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        appearancePanelLayout.setVerticalGroup(
-            appearancePanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(appearancePanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .add(lookAndFeelLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 15, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(lookAndFeelComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.UNRELATED)
-                .add(subPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(78, 78, 78))
-        );
+        appearancePanel.add(checkBoxPanel, java.awt.BorderLayout.CENTER);
 
         tabbedPanel.addTab("Appearance", appearancePanel);
 
-        utilitiesPanel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-
-        enableExternalVisualCompareToolCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         enableExternalVisualCompareToolCheckBox.setText("Use External Visual Compare Tool");
         enableExternalVisualCompareToolCheckBox.setToolTipText("Enable this checkbox to use an external tool for visual compares.");
         enableExternalVisualCompareToolCheckBox.addActionListener(new java.awt.event.ActionListener() {
@@ -215,11 +190,9 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
             }
         });
 
-        visualCompareCommandLineLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         visualCompareCommandLineLabel.setText("Visual Compare Command Line:");
         visualCompareCommandLineLabel.setFocusable(false);
 
-        visualCompareCommandLineTextField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         visualCompareCommandLineTextField.setToolTipText("Enter command line template for visual compare tool.");
         visualCompareCommandLineTextField.setEnabled(false);
 
@@ -230,10 +203,10 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
             .add(utilitiesPanelLayout.createSequentialGroup()
                 .addContainerGap()
                 .add(utilitiesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(visualCompareCommandLineTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 364, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
                     .add(enableExternalVisualCompareToolCheckBox)
-                    .add(visualCompareCommandLineLabel))
-                .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .add(visualCompareCommandLineLabel)
+                    .add(visualCompareCommandLineTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 530, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(291, Short.MAX_VALUE))
         );
         utilitiesPanelLayout.setVerticalGroup(
             utilitiesPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -244,12 +217,11 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
                 .add(visualCompareCommandLineLabel)
                 .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
                 .add(visualCompareCommandLineTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(98, Short.MAX_VALUE))
+                .addContainerGap(org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         tabbedPanel.addTab("Utilities", utilitiesPanel);
 
-        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         okButton.setText("   OK   ");
         okButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -257,7 +229,6 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
             }
         });
 
-        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cancelButton.setText("Cancel");
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -272,16 +243,16 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
             .add(tabbedPanel)
             .add(layout.createSequentialGroup()
                 .addContainerGap()
-                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                .add(okButton)
                 .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
+                .add(cancelButton)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
             .add(layout.createSequentialGroup()
-                .add(tabbedPanel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 239, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .add(tabbedPanel)
+                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 157, Short.MAX_VALUE)
                 .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
                     .add(okButton)
                     .add(cancelButton))
@@ -384,8 +355,7 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
         dispose();
     }//GEN-LAST:event_okButtonActionPerformed
 
-    private void enableExternalVisualCompareToolCheckBoxActionPerformed(java.awt.event.ActionEvent evt)//GEN-FIRST:event_enableExternalVisualCompareToolCheckBoxActionPerformed
-    {//GEN-HEADEREND:event_enableExternalVisualCompareToolCheckBoxActionPerformed
+    private void enableExternalVisualCompareToolCheckBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_enableExternalVisualCompareToolCheckBoxActionPerformed
         boolean flag = getUseExternalVisualCompareTool();
         if (flag) {
             visualCompareCommandLineTextField.setEnabled(true);
@@ -393,6 +363,10 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
             visualCompareCommandLineTextField.setEnabled(false);
         }
     }//GEN-LAST:event_enableExternalVisualCompareToolCheckBoxActionPerformed
+
+    private void lookAndFeelComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lookAndFeelComboBoxActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_lookAndFeelComboBoxActionPerformed
 
     private void populateComponents() {
         RemotePropertiesBaseClass remoteUserProperties = QWinFrame.getQWinFrame().getRemoteProperties(QWinFrame.getQWinFrame().getActiveServerProperties().getServerName());
@@ -537,6 +511,7 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
     private javax.swing.JPanel appearancePanel;
     private javax.swing.JCheckBox autoUpdateCheckBox;
     private javax.swing.JButton cancelButton;
+    private javax.swing.JPanel checkBoxPanel;
     private javax.swing.JCheckBox enableExternalVisualCompareToolCheckBox;
     private javax.swing.JLabel fontSizeLabel;
     private javax.swing.JPanel fontSizePanel;
@@ -545,12 +520,10 @@ public class UserPreferencesTabbedDialog extends AbstractQWinCommandDialog {
     private javax.swing.JCheckBox ignoreHiddenDirectoriesCheckBox;
     private javax.swing.JComboBox lookAndFeelComboBox;
     private javax.swing.JLabel lookAndFeelLabel;
+    private javax.swing.JPanel lookAndFeelPanel;
     private javax.swing.JLabel minutesLabel;
     private javax.swing.JTextField minutesTextField;
     private javax.swing.JButton okButton;
-    private javax.swing.JLabel spaceLabel1;
-    private javax.swing.JLabel spaceLabel2;
-    private javax.swing.JPanel subPanel;
     private javax.swing.JTabbedPane tabbedPanel;
     private javax.swing.JCheckBox useColoredIconsCheckBox;
     private javax.swing.JCheckBox useLargeToolbarButtonsCheckBox;

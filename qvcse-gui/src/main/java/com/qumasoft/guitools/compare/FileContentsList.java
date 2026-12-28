@@ -1,4 +1,4 @@
-/*   Copyright 2004-2019 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -14,10 +14,12 @@
  */
 package com.qumasoft.guitools.compare;
 
+import com.qumasoft.guitools.qwin.QWinFrame;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.ImageIcon;
@@ -49,14 +51,14 @@ class FileContentsList extends JList {
 
     FileContentsList(FileContentsListModel model, CompareFrame parentFrame) {
         super(model);
-        this.contentFont = new Font("monospaced", Font.PLAIN, DEFAULT_FONT_SIZE);
+        this.contentFont = parentFrame.getFont();
         fileContentsListModel = model;
         cellRenderer = new CellRenderer(this);
         addMouseListener(mouseClickListener);
         if (lastClick == null) {
             lastClick = this;
         }
-        setFont(new Font("monospaced", Font.PLAIN, DEFAULT_FONT_SIZE));
+        setFont(parentFrame.getFont());
 
         // Trap CTRL-C so we can use that to copy to clipboard.
         javax.swing.KeyStroke keyCopyToClipBoard = javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_C, java.awt.event.InputEvent.CTRL_DOWN_MASK);
@@ -99,7 +101,6 @@ class FileContentsList extends JList {
         private ContentRow contentRow;
         private final JLabel lineNumber;
         private final JList jList;
-        private static final int CELL_PADDING = 5;
 
         CellRenderer(JList list) {
             super();
@@ -109,7 +110,10 @@ class FileContentsList extends JList {
             lineNumber.setForeground(NORMAL_COLOR);
             lineNumber.setHorizontalTextPosition(SwingConstants.RIGHT);
             lineNumber.setHorizontalAlignment(SwingConstants.RIGHT);
-            rowHeight = jList.getFont().getSize() + CELL_PADDING;
+            int fontSize = QWinFrame.getQWinFrame().getFontSize();
+            Font font = QWinFrame.getQWinFrame().getFont(fontSize);
+            FontMetrics fm = jList.getFontMetrics(font);
+            rowHeight = fm.getHeight() + 1;
             lineNumber.setPreferredSize(new Dimension(NUMBER_WIDTH, rowHeight));
             lineNumber.setOpaque(true);
             setOpaque(true);

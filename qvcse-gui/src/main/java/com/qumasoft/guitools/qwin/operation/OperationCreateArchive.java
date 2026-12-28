@@ -85,7 +85,7 @@ public class OperationCreateArchive extends OperationBaseClass {
      */
     public void completeOperation(final List mergedInfoArray, final CreateArchiveCommandArgs commandArgs) {
         // Display the progress dialog.
-        final ProgressDialog progressMonitor = createProgressDialog("Creating QVCS archives ", mergedInfoArray.size());
+        final ProgressDialog progressMonitor = createProgressDialog("Adding file to QVCS server ", mergedInfoArray.size());
 
         Runnable worker = () -> {
             TransportProxyInterface transportProxy = null;

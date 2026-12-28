@@ -14,8 +14,10 @@
  */
 package com.qumasoft.guitools;
 
+import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Point;
 import java.awt.Toolkit;
 import java.io.File;
@@ -62,6 +64,23 @@ public abstract class AbstractQVCSCommandDialog extends javax.swing.JDialog {
 
         // Init the escape key code.
         initEscapeKey();
+    }
+
+    public void setFileChooserFont(JFileChooser chooser, Font font) {
+        setFileChooserFont(chooser.getComponents(), font);
+    }
+
+    private void setFileChooserFont(Component[] comp, Font font) {
+        for (Component c : comp) {
+            if (c instanceof Container) {
+                setFileChooserFont(((Container) c).getComponents(), font);
+            }
+            try {
+                c.setFont(font);
+            } catch (Exception e) {
+                // Ignore components that don't support setFont
+            }
+        }
     }
 
     protected String selectFile(final String initialFileName, final String title) {

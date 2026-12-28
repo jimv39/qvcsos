@@ -51,41 +51,52 @@ public class CreateTagDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        innerParentPanel = new javax.swing.JPanel();
+        tagTextPanel = new javax.swing.JPanel();
         tagTextLabel = new javax.swing.JLabel();
         tagTextTextField = new javax.swing.JTextField();
-        okButton = new javax.swing.JButton();
-        cancelButton = new javax.swing.JButton();
+        tagDescriptionPanel = new javax.swing.JPanel();
         tagDescriptionLabel = new javax.swing.JLabel();
         tagDescriptionScrollPane = new javax.swing.JScrollPane();
         tagDescriptionTextArea = new javax.swing.JTextArea();
+        tagCheckBoxPanel = new javax.swing.JPanel();
         moveableTagCheckBox = new javax.swing.JCheckBox();
+        okCancelButtonPanel = new javax.swing.JPanel();
+        okButton = new javax.swing.JButton();
+        cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Define Tag");
-        setResizable(false);
+        setMaximumSize(new java.awt.Dimension(2147483647, 525));
+        setMinimumSize(new java.awt.Dimension(475, 525));
+        setPreferredSize(new java.awt.Dimension(475, 525));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        innerParentPanel.setLayout(new javax.swing.BoxLayout(innerParentPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        tagTextPanel.setLayout(new java.awt.BorderLayout());
+
         tagTextLabel.setText("Define tag text:");
+        tagTextPanel.add(tagTextLabel, java.awt.BorderLayout.NORTH);
+        tagTextPanel.add(tagTextTextField, java.awt.BorderLayout.SOUTH);
 
-        okButton.setText("OK");
-        okButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                okButtonActionPerformed(evt);
-            }
-        });
+        innerParentPanel.add(tagTextPanel);
 
-        cancelButton.setText("Cancel");
-        cancelButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cancelButtonActionPerformed(evt);
-            }
-        });
+        tagDescriptionPanel.setLayout(new java.awt.BorderLayout());
 
         tagDescriptionLabel.setText("Tag Description:");
+        tagDescriptionPanel.add(tagDescriptionLabel, java.awt.BorderLayout.NORTH);
 
         tagDescriptionTextArea.setColumns(20);
         tagDescriptionTextArea.setLineWrap(true);
@@ -93,47 +104,108 @@ public class CreateTagDialog extends AbstractQWinCommandDialog {
         tagDescriptionTextArea.setWrapStyleWord(true);
         tagDescriptionScrollPane.setViewportView(tagDescriptionTextArea);
 
+        tagDescriptionPanel.add(tagDescriptionScrollPane, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(tagDescriptionPanel);
+
+        tagCheckBoxPanel.setLayout(new java.awt.BorderLayout());
+
         moveableTagCheckBox.setText("Moveable Tag");
         moveableTagCheckBox.setToolTipText("Enable to allow this tag to be moved forward or backward on the branch's timeline.");
+        moveableTagCheckBox.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        tagCheckBoxPanel.add(moveableTagCheckBox, java.awt.BorderLayout.WEST);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(okButton, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(138, 138, 138)
-                        .addComponent(cancelButton))
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(tagTextLabel)
-                        .addComponent(tagDescriptionLabel)
-                        .addComponent(moveableTagCheckBox)
-                        .addComponent(tagTextTextField)
-                        .addComponent(tagDescriptionScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 297, Short.MAX_VALUE)))
-                .addGap(15, 15, 15))
+        innerParentPanel.add(tagCheckBoxPanel);
+
+        parentPanel.add(innerParentPanel, java.awt.BorderLayout.NORTH);
+
+        okButton.setText("OK");
+        okButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                okButtonActionPerformed(evt);
+            }
+        });
+        okCancelButtonPanel.add(okButton);
+
+        cancelButton.setText("Cancel");
+        cancelButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cancelButtonActionPerformed(evt);
+            }
+        });
+        okCancelButtonPanel.add(cancelButton);
+
+        parentPanel.add(okCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout topSpacerPanelLayout = new javax.swing.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(tagTextLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tagTextTextField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(tagDescriptionLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(tagDescriptionScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(moveableTagCheckBox)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(okButton)
-                    .addComponent(cancelButton))
-                .addContainerGap())
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout leftSpacerPanelLayout = new javax.swing.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout rightSpacerPanelLayout = new javax.swing.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        javax.swing.GroupLayout bottomSpacerPanelLayout = new javax.swing.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -158,14 +230,24 @@ public class CreateTagDialog extends AbstractQWinCommandDialog {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
+    private javax.swing.JPanel innerParentPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JCheckBox moveableTagCheckBox;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel okCancelButtonPanel;
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel tagCheckBoxPanel;
     private javax.swing.JLabel tagDescriptionLabel;
+    private javax.swing.JPanel tagDescriptionPanel;
     private javax.swing.JScrollPane tagDescriptionScrollPane;
     private javax.swing.JTextArea tagDescriptionTextArea;
     private javax.swing.JLabel tagTextLabel;
+    private javax.swing.JPanel tagTextPanel;
     private javax.swing.JTextField tagTextTextField;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 
     @Override

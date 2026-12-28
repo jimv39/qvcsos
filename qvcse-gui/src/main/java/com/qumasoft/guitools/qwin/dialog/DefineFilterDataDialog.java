@@ -1,4 +1,4 @@
-/*   Copyright 2004-2014 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -67,37 +67,74 @@ public class DefineFilterDataDialog extends AbstractQWinCommandDialog {
      * This method is called from within the constructor to initialize the form. WARNING: Do NOT modify this code. The content of this method is always regenerated
      * by the Form Editor.
      */
-// <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        innerParentPanel = new javax.swing.JPanel();
+        filterTypePanel = new javax.swing.JPanel();
         filterTypeLabel = new javax.swing.JLabel();
         filterTypesComboBox = new javax.swing.JComboBox();
+        filterDataPanel = new javax.swing.JPanel();
         filterDataLabel = new javax.swing.JLabel();
         filterDataTextField = new javax.swing.JTextField();
+        andOrPanel = new javax.swing.JPanel();
         andFilterRadioButton = new javax.swing.JRadioButton();
         orFilterRadioButton = new javax.swing.JRadioButton();
+        okCancelButtonPanel = new javax.swing.JPanel();
         okButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setTitle("Define Filter");
+        setMinimumSize(new java.awt.Dimension(500, 400));
         setModal(true);
-        setResizable(false);
+        setPreferredSize(new java.awt.Dimension(500, 400));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        innerParentPanel.setLayout(new javax.swing.BoxLayout(innerParentPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        filterTypePanel.setMaximumSize(new java.awt.Dimension(2147483647, 80));
+        filterTypePanel.setMinimumSize(new java.awt.Dimension(144, 80));
+        filterTypePanel.setPreferredSize(new java.awt.Dimension(500, 80));
+        filterTypePanel.setLayout(new java.awt.BorderLayout());
+
         filterTypeLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         filterTypeLabel.setText("Filter Type:");
+        filterTypePanel.add(filterTypeLabel, java.awt.BorderLayout.NORTH);
 
         filterTypesComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        filterTypePanel.add(filterTypesComboBox, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(filterTypePanel);
+
+        filterDataPanel.setMaximumSize(new java.awt.Dimension(2147483647, 80));
+        filterDataPanel.setMinimumSize(new java.awt.Dimension(144, 80));
+        filterDataPanel.setPreferredSize(new java.awt.Dimension(500, 80));
+        filterDataPanel.setLayout(new java.awt.BorderLayout());
 
         filterDataLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         filterDataLabel.setText("Filter Data:");
+        filterDataPanel.add(filterDataLabel, java.awt.BorderLayout.NORTH);
 
         filterDataTextField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         filterDataTextField.setToolTipText("Enter the data that defines the criteria for this filter.");
+        filterDataPanel.add(filterDataTextField, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(filterDataPanel);
+
+        andOrPanel.setMaximumSize(new java.awt.Dimension(2147483647, 80));
+        andOrPanel.setMinimumSize(new java.awt.Dimension(144, 80));
+        andOrPanel.setPreferredSize(new java.awt.Dimension(500, 80));
 
         andFilterRadioButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         andFilterRadioButton.setText("AND filter");
@@ -107,6 +144,7 @@ public class DefineFilterDataDialog extends AbstractQWinCommandDialog {
                 andFilterRadioButtonActionPerformed(evt);
             }
         });
+        andOrPanel.add(andFilterRadioButton);
 
         orFilterRadioButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         orFilterRadioButton.setText("OR filter");
@@ -116,66 +154,107 @@ public class DefineFilterDataDialog extends AbstractQWinCommandDialog {
                 orFilterRadioButtonActionPerformed(evt);
             }
         });
+        andOrPanel.add(orFilterRadioButton);
+
+        innerParentPanel.add(andOrPanel);
+
+        parentPanel.add(innerParentPanel, java.awt.BorderLayout.CENTER);
 
         okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         okButton.setText("   OK   ");
+        okButton.setMaximumSize(new java.awt.Dimension(144, 32));
+        okButton.setMinimumSize(new java.awt.Dimension(144, 32));
+        okButton.setPreferredSize(new java.awt.Dimension(144, 32));
         okButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 okButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(okButton);
 
         cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cancelButton.setText("Cancel");
+        cancelButton.setMaximumSize(new java.awt.Dimension(144, 32));
+        cancelButton.setMinimumSize(new java.awt.Dimension(144, 32));
+        cancelButton.setPreferredSize(new java.awt.Dimension(144, 32));
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cancelButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(cancelButton);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-                layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                .add(layout.createSequentialGroup()
-                        .add(12, 12, 12)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                .add(filterTypeLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(filterTypesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(filterDataLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(filterDataTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 360, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING, false)
-                                        .add(layout.createSequentialGroup()
-                                                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                                        .add(layout.createSequentialGroup()
-                                                .add(andFilterRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 160, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                .add(38, 38, 38)
-                                                .add(orFilterRadioButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 160, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))))
-                        .addContainerGap(14, Short.MAX_VALUE))
+        parentPanel.add(okCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 1414, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-                layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                .add(layout.createSequentialGroup()
-                        .add(12, 12, 12)
-                        .add(filterTypeLabel)
-                        .add(4, 4, 4)
-                        .add(filterTypesComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .add(3, 3, 3)
-                        .add(filterDataLabel)
-                        .add(3, 3, 3)
-                        .add(filterDataTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .add(7, 7, 7)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                .add(andFilterRadioButton)
-                                .add(orFilterRadioButton))
-                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                .add(okButton)
-                                .add(cancelButton))
-                        .add(24, 24, 24))
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 0, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 1414, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -231,14 +310,24 @@ public class DefineFilterDataDialog extends AbstractQWinCommandDialog {
     public boolean getIsANDFilter() {
         return isAndFilterFlag;
     }
-// Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JRadioButton andFilterRadioButton;
+    private javax.swing.JPanel andOrPanel;
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
     private javax.swing.JLabel filterDataLabel;
+    private javax.swing.JPanel filterDataPanel;
     private javax.swing.JTextField filterDataTextField;
     private javax.swing.JLabel filterTypeLabel;
+    private javax.swing.JPanel filterTypePanel;
     private javax.swing.JComboBox filterTypesComboBox;
+    private javax.swing.JPanel innerParentPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel okCancelButtonPanel;
     private javax.swing.JRadioButton orFilterRadioButton;
-// End of variables declaration//GEN-END:variables
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
+    // End of variables declaration//GEN-END:variables
 }

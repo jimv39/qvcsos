@@ -22,6 +22,9 @@ import com.qumasoft.qvcslib.TransportProxyFactory;
 import com.qumasoft.qvcslib.TransportProxyInterface;
 import com.qumasoft.qvcslib.TransportProxyType;
 import com.qumasoft.qvcslib.Utility;
+import java.awt.Component;
+import java.awt.Container;
+import java.awt.Font;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
@@ -31,6 +34,7 @@ import javax.swing.SwingUtilities;
  */
 public class ServerLoginDialog extends AbstractQWinCommandDialog {
     private static final long serialVersionUID = -8500809436969521088L;
+    private static final int LOGIN_FONT_SIZE = 20;
 
     private boolean isOKFlag = false;
     private String passwordString;
@@ -46,12 +50,47 @@ public class ServerLoginDialog extends AbstractQWinCommandDialog {
     public ServerLoginDialog(java.awt.Frame parent, boolean modal, String server) {
         super(parent, modal);
         this.serverName = server;
+        Font font = new java.awt.Font("Arial", 0, LOGIN_FONT_SIZE);
         initComponents();
         setServerName(server);
         populateUserName();
         getRootPane().setDefaultButton(okButton);
         passwordField.requestFocusInWindow();
+        setFont(font);
         center();
+    }
+
+    /**
+     * Set the font for the controls of the dialog to be larger (or smaller) based on the current setting for the application.
+     * @param font the font to use.
+     */
+    @Override
+    public void setFont(Font font) {
+        Component[] components = getContentPane().getComponents();
+        for (Component component : components) {
+            component.setFont(font);
+            if (component instanceof Container) {
+                Container container = (Container) component;
+                setContentsFont(font, container);
+            }
+        }
+    }
+
+    /**
+     * Recursive method to traverse into any containers so we set the fonts on all the components.
+     *
+     * @param font the font we are going to use.
+     * @param container a container of components.
+     */
+    private void setContentsFont(Font font, Container container) {
+        Component[] components = container.getComponents();
+        for (Component component : components) {
+            component.setFont(font);
+            if (component instanceof Container) {
+                Container childContainer = (Container) component;
+                setContentsFont(font, childContainer);
+            }
+        }
     }
 
     /** This method is called from within the constructor to
@@ -62,101 +101,188 @@ public class ServerLoginDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        innerParentPanel = new javax.swing.JPanel();
+        loginToServerPanel = new javax.swing.JPanel();
         loginToServerLabel = new javax.swing.JLabel();
         serverNameLabel = new javax.swing.JLabel();
+        userNamePanel = new javax.swing.JPanel();
         userNameLabel = new javax.swing.JLabel();
         userNameTextField = new javax.swing.JTextField();
+        passwordPanel = new javax.swing.JPanel();
         passwordLabel = new javax.swing.JLabel();
         passwordField = new javax.swing.JPasswordField();
+        okCancelButtonPanel = new javax.swing.JPanel();
         okButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Server Login");
+        setMaximumSize(new java.awt.Dimension(2147483647, 350));
+        setMinimumSize(new java.awt.Dimension(520, 350));
         setModal(true);
         setName("ServerLoginDialog"); // NOI18N
-        setResizable(false);
+        setPreferredSize(new java.awt.Dimension(387, 350));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        innerParentPanel.setMaximumSize(new java.awt.Dimension(2147483647, 210));
+        innerParentPanel.setMinimumSize(new java.awt.Dimension(500, 210));
+        innerParentPanel.setPreferredSize(new java.awt.Dimension(858, 210));
+        innerParentPanel.setLayout(new javax.swing.BoxLayout(innerParentPanel, javax.swing.BoxLayout.Y_AXIS));
+
+        loginToServerPanel.setMaximumSize(new java.awt.Dimension(2147483647, 60));
+        loginToServerPanel.setMinimumSize(new java.awt.Dimension(500, 60));
+        loginToServerPanel.setPreferredSize(new java.awt.Dimension(500, 60));
+        loginToServerPanel.setLayout(new java.awt.BorderLayout());
+
         loginToServerLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         loginToServerLabel.setText("Login to server:");
         loginToServerLabel.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        loginToServerPanel.add(loginToServerLabel, java.awt.BorderLayout.NORTH);
 
         serverNameLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         serverNameLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         serverNameLabel.setText("servername");
         serverNameLabel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.LOWERED));
+        loginToServerPanel.add(serverNameLabel, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(loginToServerPanel);
+
+        userNamePanel.setMaximumSize(new java.awt.Dimension(2147483647, 60));
+        userNamePanel.setMinimumSize(new java.awt.Dimension(500, 60));
+        userNamePanel.setPreferredSize(new java.awt.Dimension(500, 60));
+        userNamePanel.setLayout(new java.awt.BorderLayout());
 
         userNameLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         userNameLabel.setText("User Name:");
+        userNamePanel.add(userNameLabel, java.awt.BorderLayout.NORTH);
 
         userNameTextField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        userNamePanel.add(userNameTextField, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(userNamePanel);
+
+        passwordPanel.setMaximumSize(new java.awt.Dimension(2147483647, 60));
+        passwordPanel.setMinimumSize(new java.awt.Dimension(500, 60));
+        passwordPanel.setPreferredSize(new java.awt.Dimension(500, 60));
+        passwordPanel.setLayout(new java.awt.BorderLayout());
 
         passwordLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         passwordLabel.setText("Password:");
+        passwordPanel.add(passwordLabel, java.awt.BorderLayout.NORTH);
 
         passwordField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        passwordPanel.add(passwordField, java.awt.BorderLayout.SOUTH);
+
+        innerParentPanel.add(passwordPanel);
+
+        parentPanel.add(innerParentPanel, java.awt.BorderLayout.NORTH);
 
         okButton.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         okButton.setText("OK");
+        okButton.setMaximumSize(new java.awt.Dimension(150, 35));
+        okButton.setMinimumSize(new java.awt.Dimension(150, 35));
+        okButton.setPreferredSize(new java.awt.Dimension(150, 35));
         okButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 okButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(okButton);
 
         cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cancelButton.setText("Cancel");
+        cancelButton.setMaximumSize(new java.awt.Dimension(150, 35));
+        cancelButton.setMinimumSize(new java.awt.Dimension(150, 35));
+        cancelButton.setPreferredSize(new java.awt.Dimension(150, 35));
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cancelButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(cancelButton);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .addContainerGap()
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.TRAILING)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, layout.createSequentialGroup()
-                        .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 161, Short.MAX_VALUE)
-                        .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, passwordField, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, serverNameLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, userNameTextField, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, loginToServerLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, userNameLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.LEADING, passwordLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE))
-                .add(20, 20, 20))
+        parentPanel.add(okCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 2019, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .add(11, 11, 11)
-                .add(loginToServerLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(serverNameLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 20, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(10, 10, 10)
-                .add(userNameLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(userNameTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(8, 8, 8)
-                .add(passwordLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(passwordField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 58, Short.MAX_VALUE)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(okButton)
-                    .add(cancelButton))
-                .addContainerGap())
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 968, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 968, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 2019, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -285,13 +411,23 @@ public class ServerLoginDialog extends AbstractQWinCommandDialog {
         userNameTextField.selectAll();
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
+    private javax.swing.JPanel innerParentPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JLabel loginToServerLabel;
+    private javax.swing.JPanel loginToServerPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel okCancelButtonPanel;
+    private javax.swing.JPanel parentPanel;
     private javax.swing.JPasswordField passwordField;
     private javax.swing.JLabel passwordLabel;
+    private javax.swing.JPanel passwordPanel;
+    private javax.swing.JPanel rightSpacerPanel;
     private javax.swing.JLabel serverNameLabel;
+    private javax.swing.JPanel topSpacerPanel;
     private javax.swing.JLabel userNameLabel;
+    private javax.swing.JPanel userNamePanel;
     private javax.swing.JTextField userNameTextField;
     // End of variables declaration//GEN-END:variables
 }

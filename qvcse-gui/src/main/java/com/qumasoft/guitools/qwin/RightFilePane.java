@@ -45,6 +45,7 @@ import com.qumasoft.qvcslib.WorkfileDigestManager;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+import java.awt.FontMetrics;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.datatransfer.DataFlavor;
@@ -151,6 +152,9 @@ public final class RightFilePane extends javax.swing.JPanel implements javax.swi
 
         // Hide the moveable controls to start with.
         setCommitComboBoxVisible(false, "");
+
+        fileTable.setShowHorizontalLines(false);
+        fileTable.setShowVerticalLines(false);
     }
 
     /**
@@ -535,7 +539,6 @@ public final class RightFilePane extends javax.swing.JPanel implements javax.swi
 
         headerPanel.setLayout(new javax.swing.BoxLayout(headerPanel, javax.swing.BoxLayout.Y_AXIS));
 
-        workfileLocationPanel.setBorder(null);
         workfileLocationPanel.setLayout(new java.awt.BorderLayout());
 
         workfileLocationLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -581,13 +584,10 @@ public final class RightFilePane extends javax.swing.JPanel implements javax.swi
 
         add(headerPanel, java.awt.BorderLayout.PAGE_START);
 
-        fileTable.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         fileTable.setModel(tableModel = new FilteredFileTableModel());
         fileTable.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         fileTable.setDoubleBuffered(true);
         fileTable.setDragEnabled(true);
-        fileTable.setShowHorizontalLines(false);
-        fileTable.setShowVerticalLines(false);
         fileTable.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 fileTableKeyPressed(evt);
@@ -977,6 +977,9 @@ public final class RightFilePane extends javax.swing.JPanel implements javax.swi
         fileTable.setFont(QWinFrame.getQWinFrame().getFont(fontSize));
         workfileLocationLabel.setFont(QWinFrame.getQWinFrame().getFont(fontSize + 1));
         workfileLocationValue.setFont(QWinFrame.getQWinFrame().getFont(fontSize + 1));
+        FontMetrics fm = fileTable.getFontMetrics(QWinFrame.getQWinFrame().getFont(fontSize + 1));
+        int lineHeight = fm.getHeight();
+        fileTable.setRowHeight(lineHeight);
         setMenuFontSize(fontSize + 1);
     }
 

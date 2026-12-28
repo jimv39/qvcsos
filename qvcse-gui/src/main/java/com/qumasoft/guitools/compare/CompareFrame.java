@@ -1,4 +1,4 @@
-/*   Copyright 2004-2023 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -54,7 +54,6 @@ public final class CompareFrame extends javax.swing.JFrame {
 
     // Create our logger object
     private static final Logger LOGGER = LoggerFactory.getLogger(CompareFrame.class);
-    private static final int DEFAULT_FONT_SIZE = 12;
     private static final int DEFAULT_X_COORDINATE = 50;
     private static final int DEFAULT_Y_COORDINATE = 50;
     private FileContentsListModel file1ContentsListModel;
@@ -121,6 +120,7 @@ public final class CompareFrame extends javax.swing.JFrame {
     private RemotePropertiesBaseClass remoteProperties;
     private String firstFileActualName;
     private String secondFileActualName;
+    private Font frameFont;
 
     /**
      * Create a compare frame.
@@ -129,8 +129,9 @@ public final class CompareFrame extends javax.swing.JFrame {
     private CompareFrame(QWinFrame qWinFrame) {
         setTitle("QVCS Enterprise Visual Compare Utility");
         getContentPane().setLayout(new BorderLayout(0, 0));
-        Font font = new Font("SansSerif", Font.PLAIN, DEFAULT_FONT_SIZE);
-        getContentPane().setFont(font);
+        int fontSize = QWinFrame.getQWinFrame().getFontSize() + 1;
+        frameFont = QWinFrame.getQWinFrame().getFont(fontSize);
+        getContentPane().setFont(frameFont);
         // <editor-fold>
         setSize(405, 305);
         setVisible(false);
@@ -144,6 +145,7 @@ public final class CompareFrame extends javax.swing.JFrame {
         statusBar.setPaneColor(0, FileContentsList.getDeleteColor());
         statusBar.setPaneColor(1, FileContentsList.getReplaceColor());
         statusBar.setPaneColor(2, FileContentsList.getInsertColor());
+        statusBar.setFont(frameFont);
         getContentPane().add(statusBar, BorderLayout.SOUTH);
         getContentPane().add(toolBar, BorderLayout.NORTH);
 
@@ -195,6 +197,11 @@ public final class CompareFrame extends javax.swing.JFrame {
         this(pFrame);
         exitOnCloseFlag = flag;
         this.parentFrame = pFrame;
+    }
+
+    @Override
+    public Font getFont() {
+        return frameFont;
     }
 
     @Override
@@ -255,7 +262,7 @@ public final class CompareFrame extends javax.swing.JFrame {
             file2ChangeMarkerPanel = new ChangeMarkerPanel(file2ContentsListModel, rowHeight);
 
             firstFileDisplayName.setForeground(blackColor);
-            firstFileDisplayName.setFont(new java.awt.Font("Arial", 0, DEFAULT_FONT_SIZE));
+            firstFileDisplayName.setFont(frameFont);
             firstFileDisplayName.setBorder(bevelBorder);
             leftParentPanel.add(firstFileDisplayName, BorderLayout.NORTH);
             leftParentPanel.add(leftScrollPane, BorderLayout.CENTER);
@@ -263,7 +270,7 @@ public final class CompareFrame extends javax.swing.JFrame {
 
             secondFileDisplayName.setForeground(blackColor);
             secondFileDisplayName.setBorder(bevelBorder);
-            secondFileDisplayName.setFont(new java.awt.Font("Arial", 0, DEFAULT_FONT_SIZE));
+            secondFileDisplayName.setFont(frameFont);
             rightParentPanel.add(secondFileDisplayName, BorderLayout.NORTH);
             rightParentPanel.add(rightScrollPane, BorderLayout.CENTER);
             rightParentPanel.add(file2ChangeMarkerPanel, BorderLayout.EAST);

@@ -1,4 +1,4 @@
-/*   Copyright 2004-2022 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -114,15 +114,17 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
         protectWorkfileCheckBox = new javax.swing.JCheckBox();
         jPanel2 = new javax.swing.JPanel();
         checkInBehaviorComboBox = new javax.swing.JComboBox();
-        jPanel9 = new javax.swing.JPanel();
-        jPanel10 = new javax.swing.JPanel();
-        jPanel11 = new javax.swing.JPanel();
-        jPanel12 = new javax.swing.JPanel();
+        topSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
 
         setTitle("Check In");
         setBounds(new java.awt.Rectangle(0, 0, 0, 0));
-        setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        setMinimumSize(new java.awt.Dimension(875, 400));
         setName("CheckIn"); // NOI18N
+        setPreferredSize(new java.awt.Dimension(875, 400));
+        setSize(new java.awt.Dimension(875, 400));
 
         parentPanel.setLayout(new java.awt.BorderLayout(5, 5));
 
@@ -156,8 +158,6 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
 
         okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         okButton.setText("   OK   ");
-        okButton.setMaximumSize(new java.awt.Dimension(95, 29));
-        okButton.setMinimumSize(new java.awt.Dimension(95, 29));
         okButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 okButtonActionPerformed(evt);
@@ -168,8 +168,6 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
         cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cancelButton.setText("Cancel");
         cancelButton.setDefaultCapable(false);
-        cancelButton.setMaximumSize(new java.awt.Dimension(95, 29));
-        cancelButton.setMinimumSize(new java.awt.Dimension(95, 29));
         cancelButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cancelButtonActionPerformed(evt);
@@ -231,7 +229,7 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
         jPanel8.setLayout(jPanel8Layout);
         jPanel8Layout.setHorizontalGroup(
             jPanel8Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(0, 368, Short.MAX_VALUE)
+            .add(0, 0, Short.MAX_VALUE)
         );
         jPanel8Layout.setVerticalGroup(
             jPanel8Layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
@@ -305,10 +303,10 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
         parentPanel.add(southPanel, java.awt.BorderLayout.PAGE_END);
 
         getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
-        getContentPane().add(jPanel9, java.awt.BorderLayout.NORTH);
-        getContentPane().add(jPanel10, java.awt.BorderLayout.SOUTH);
-        getContentPane().add(jPanel11, java.awt.BorderLayout.WEST);
-        getContentPane().add(jPanel12, java.awt.BorderLayout.EAST);
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -441,6 +439,7 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton cancelButton;
     private javax.swing.JPanel centerPanel;
     private javax.swing.JComboBox checkInBehaviorComboBox;
@@ -450,24 +449,23 @@ public final class CheckInDialog extends AbstractQWinCommandDialog {
     private javax.swing.JTextArea descriptionOfChangesTextArea;
     private javax.swing.JPanel eastPanel;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel10;
-    private javax.swing.JPanel jPanel11;
-    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
-    private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton nextButton;
     private javax.swing.JPanel northPanel;
     private javax.swing.JButton okButton;
     private javax.swing.JPanel parentPanel;
     private javax.swing.JButton prevButton;
     private javax.swing.JCheckBox protectWorkfileCheckBox;
+    private javax.swing.JPanel rightSpacerPanel;
     private javax.swing.JPanel southPanel;
+    private javax.swing.JPanel topSpacerPanel;
     private javax.swing.JTextField workfileLocation;
     private javax.swing.JButton workfileLocationButton;
     private javax.swing.JLabel workfileLocationLabel;

@@ -197,38 +197,69 @@ public class MaintainBranchPropertiesDialog extends AbstractQWinCommandDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        branchNameLabel = new javax.swing.JLabel();
+        parentPanel = new javax.swing.JPanel();
+        innerParentPanel = new javax.swing.JPanel();
+        innerNorthPanel = new javax.swing.JPanel();
+        branchNamePanel = new javax.swing.JPanel();
         branchNameTextField = new javax.swing.JTextField();
+        branchNameLabel = new javax.swing.JLabel();
+        branchTypePanel = new javax.swing.JPanel();
         branchTypeLabel = new javax.swing.JLabel();
         branchTypeComboBox = new javax.swing.JComboBox();
         describeBranchTextArea = new javax.swing.JTextArea();
+        innerSouthPanel = new javax.swing.JPanel();
+        chooseTagPanel = new javax.swing.JPanel();
         chooseTagLabel = new javax.swing.JLabel();
         chooseTagComboBox = new javax.swing.JComboBox<>();
+        parentBranchPanel = new javax.swing.JPanel();
         parentBranchLabel = new javax.swing.JLabel();
         parentBranchTextField = new javax.swing.JTextField();
+        okCancelButtonPanel = new javax.swing.JPanel();
         okButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Branch Properties");
+        setMinimumSize(new java.awt.Dimension(700, 600));
         setName("MaintainBranchPropertiesDialog"); // NOI18N
-        setPreferredSize(new java.awt.Dimension(500, 425));
-        setResizable(false);
+        setPreferredSize(new java.awt.Dimension(700, 600));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
-        branchNameLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        branchNameLabel.setText("Define Branch Name:");
-        branchNameLabel.setToolTipText("");
+        parentPanel.setLayout(new java.awt.BorderLayout());
+
+        innerParentPanel.setLayout(new java.awt.BorderLayout());
+
+        innerNorthPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 3));
+
+        branchNamePanel.setLayout(new java.awt.BorderLayout());
 
         branchNameTextField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         branchNameTextField.setToolTipText("Enter branch name");
+        branchNamePanel.add(branchNameTextField, java.awt.BorderLayout.SOUTH);
+
+        branchNameLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        branchNameLabel.setText("Define Branch Name:");
+        branchNameLabel.setToolTipText("");
+        branchNamePanel.add(branchNameLabel, java.awt.BorderLayout.NORTH);
+
+        innerNorthPanel.add(branchNamePanel);
+
+        branchTypePanel.setMaximumSize(new java.awt.Dimension(2147483647, 50));
+        branchTypePanel.setMinimumSize(new java.awt.Dimension(300, 50));
+        branchTypePanel.setPreferredSize(new java.awt.Dimension(300, 50));
+        branchTypePanel.setLayout(new java.awt.BorderLayout());
 
         branchTypeLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         branchTypeLabel.setText("Choose Branch Type:");
+        branchTypePanel.add(branchTypeLabel, java.awt.BorderLayout.NORTH);
 
         branchTypeComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         branchTypeComboBox.setToolTipText("Choose the type of branch.");
@@ -237,6 +268,11 @@ public class MaintainBranchPropertiesDialog extends AbstractQWinCommandDialog {
                 branchTypeComboBoxActionPerformed(evt);
             }
         });
+        branchTypePanel.add(branchTypeComboBox, java.awt.BorderLayout.SOUTH);
+
+        innerNorthPanel.add(branchTypePanel);
+
+        innerParentPanel.add(innerNorthPanel, java.awt.BorderLayout.NORTH);
 
         describeBranchTextArea.setEditable(false);
         describeBranchTextArea.setBackground(javax.swing.UIManager.getDefaults().getColor("InternalFrame.background"));
@@ -247,10 +283,16 @@ public class MaintainBranchPropertiesDialog extends AbstractQWinCommandDialog {
         describeBranchTextArea.setTabSize(4);
         describeBranchTextArea.setWrapStyleWord(true);
         describeBranchTextArea.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+        innerParentPanel.add(describeBranchTextArea, java.awt.BorderLayout.CENTER);
+
+        innerSouthPanel.setLayout(new java.awt.GridLayout(2, 1, 0, 3));
+
+        chooseTagPanel.setLayout(new java.awt.BorderLayout());
 
         chooseTagLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         chooseTagLabel.setText("Choose tag for this tag based branch:");
         chooseTagLabel.setEnabled(false);
+        chooseTagPanel.add(chooseTagLabel, java.awt.BorderLayout.NORTH);
 
         chooseTagComboBox.setFont(new java.awt.Font("Ubuntu", 0, 12)); // NOI18N
         chooseTagComboBox.setModel(this.tagComboModel);
@@ -264,12 +306,25 @@ public class MaintainBranchPropertiesDialog extends AbstractQWinCommandDialog {
                 chooseTagComboBoxActionPerformed(evt);
             }
         });
+        chooseTagPanel.add(chooseTagComboBox, java.awt.BorderLayout.SOUTH);
+
+        innerSouthPanel.add(chooseTagPanel);
+
+        parentBranchPanel.setLayout(new java.awt.BorderLayout());
 
         parentBranchLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         parentBranchLabel.setText("Parent branch:");
+        parentBranchPanel.add(parentBranchLabel, java.awt.BorderLayout.NORTH);
 
         parentBranchTextField.setEditable(false);
         parentBranchTextField.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        parentBranchPanel.add(parentBranchTextField, java.awt.BorderLayout.SOUTH);
+
+        innerSouthPanel.add(parentBranchPanel);
+
+        innerParentPanel.add(innerSouthPanel, java.awt.BorderLayout.SOUTH);
+
+        parentPanel.add(innerParentPanel, java.awt.BorderLayout.CENTER);
 
         okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         okButton.setText("   OK   ");
@@ -278,6 +333,7 @@ public class MaintainBranchPropertiesDialog extends AbstractQWinCommandDialog {
                 okButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(okButton);
 
         cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         cancelButton.setText("Cancel");
@@ -286,70 +342,79 @@ public class MaintainBranchPropertiesDialog extends AbstractQWinCommandDialog {
                 cancelButtonActionPerformed(evt);
             }
         });
+        okCancelButtonPanel.add(cancelButton);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(layout.createSequentialGroup()
-                .addContainerGap()
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                    .add(layout.createSequentialGroup()
-                        .add(describeBranchTextArea)
-                        .addContainerGap())
-                    .add(layout.createSequentialGroup()
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                            .add(layout.createSequentialGroup()
-                                .add(branchNameLabel)
-                                .add(0, 0, Short.MAX_VALUE))
-                            .add(org.jdesktop.layout.GroupLayout.TRAILING, branchNameTextField)
-                            .add(branchTypeLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(branchTypeComboBox, 0, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addContainerGap())
-                    .add(parentBranchLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                            .add(chooseTagLabel, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .add(chooseTagComboBox, 0, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .add(44, 44, 44))
-                    .add(layout.createSequentialGroup()
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                            .add(layout.createSequentialGroup()
-                                .add(parentBranchTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 240, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(0, 0, Short.MAX_VALUE))
-                            .add(layout.createSequentialGroup()
-                                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap())))
+        parentPanel.add(okCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        topSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 4306, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-            .add(org.jdesktop.layout.GroupLayout.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .add(branchNameLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(branchNameTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(branchTypeLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(branchTypeComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(describeBranchTextArea, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 133, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(chooseTagLabel)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                .add(chooseTagComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .add(18, 18, 18)
-                .add(parentBranchLabel)
-                .add(3, 3, 3)
-                .add(parentBranchTextField, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, 44, Short.MAX_VALUE)
-                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                    .add(okButton)
-                    .add(cancelButton))
-                .addContainerGap())
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        leftSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 476, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        rightSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 476, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setMinimumSize(new java.awt.Dimension(10, 10));
+        bottomSpacerPanel.setPreferredSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 4306, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -522,16 +587,29 @@ private void branchTypeComboBoxActionPerformed(java.awt.event.ActionEvent evt) {
         }
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JLabel branchNameLabel;
+    private javax.swing.JPanel branchNamePanel;
     private javax.swing.JTextField branchNameTextField;
     private javax.swing.JComboBox branchTypeComboBox;
     private javax.swing.JLabel branchTypeLabel;
+    private javax.swing.JPanel branchTypePanel;
     private javax.swing.JButton cancelButton;
     private javax.swing.JComboBox<String> chooseTagComboBox;
     private javax.swing.JLabel chooseTagLabel;
+    private javax.swing.JPanel chooseTagPanel;
     private javax.swing.JTextArea describeBranchTextArea;
+    private javax.swing.JPanel innerNorthPanel;
+    private javax.swing.JPanel innerParentPanel;
+    private javax.swing.JPanel innerSouthPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel okCancelButtonPanel;
     private javax.swing.JLabel parentBranchLabel;
+    private javax.swing.JPanel parentBranchPanel;
     private javax.swing.JTextField parentBranchTextField;
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
     // End of variables declaration//GEN-END:variables
 }

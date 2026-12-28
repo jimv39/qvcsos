@@ -1,4 +1,4 @@
-/*   Copyright 2004-2019 Jim Voris
+/*   Copyright 2004-2026 Jim Voris
  *
  *   Licensed under the Apache License, Version 2.0 (the "License");
  *   you may not use this file except in compliance with the License.
@@ -14,7 +14,9 @@
  */
 package com.qumasoft.guitools.qwin.dialog;
 
+import com.qumasoft.guitools.qwin.QWinFrame;
 import com.qumasoft.qvcslib.Utility;
+import java.awt.Font;
 import java.io.File;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JFileChooser;
@@ -57,61 +59,50 @@ public class GetViewUtilityCommandDialog extends AbstractQWinCommandDialog {
      * This method is called from within the constructor to initialize the form. WARNING: Do NOT modify this code. The content of this method is always regenerated
      * by the Form Editor.
      */
-// <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        parentPanel = new javax.swing.JPanel();
+        innerParentPanel = new javax.swing.JPanel();
+        viewUtilityPanel = new javax.swing.JPanel();
+        viewUtilityLabel = new javax.swing.JLabel();
+        utilityLocationPanel = new javax.swing.JPanel();
+        viewUtilityComboBox = new javax.swing.JComboBox();
+        browseButton = new javax.swing.JButton();
+        useForThisExtensionCheckBox = new javax.swing.JCheckBox();
+        okCancelButtonPanel = new javax.swing.JPanel();
         okButton = new javax.swing.JButton();
         cancelButton = new javax.swing.JButton();
-        browseButton = new javax.swing.JButton();
-        viewUtilityLabel = new javax.swing.JLabel();
-        viewUtilityComboBox = new javax.swing.JComboBox();
-        useForThisExtensionCheckBox = new javax.swing.JCheckBox();
+        topSpacerPanel = new javax.swing.JPanel();
+        leftSpacerPanel = new javax.swing.JPanel();
+        rightSpacerPanel = new javax.swing.JPanel();
+        bottomSpacerPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Choose View Utility");
-        setResizable(false);
+        setMinimumSize(new java.awt.Dimension(700, 300));
+        setPreferredSize(new java.awt.Dimension(1174, 300));
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 closeDialog(evt);
             }
         });
 
-        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        okButton.setText("   OK   ");
-        okButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        okButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        okButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        okButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                okButtonActionPerformed(evt);
-            }
-        });
+        parentPanel.setLayout(new java.awt.BorderLayout());
 
-        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        cancelButton.setText("Cancel");
-        cancelButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        cancelButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        cancelButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cancelButtonActionPerformed(evt);
-            }
-        });
+        innerParentPanel.setLayout(new java.awt.GridLayout(2, 0, 0, 2));
 
-        browseButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        browseButton.setText("Browse...");
-        browseButton.setMaximumSize(new java.awt.Dimension(80, 25));
-        browseButton.setMinimumSize(new java.awt.Dimension(80, 25));
-        browseButton.setPreferredSize(new java.awt.Dimension(80, 25));
-        browseButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                browseButtonActionPerformed(evt);
-            }
-        });
+        viewUtilityPanel.setLayout(new java.awt.BorderLayout());
 
         viewUtilityLabel.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         viewUtilityLabel.setLabelFor(viewUtilityComboBox);
         viewUtilityLabel.setText("Choose the program to use for viewing this file.");
+        viewUtilityPanel.add(viewUtilityLabel, java.awt.BorderLayout.NORTH);
+
+        utilityLocationPanel.setMaximumSize(new java.awt.Dimension(32907, 40));
+        utilityLocationPanel.setMinimumSize(new java.awt.Dimension(375, 40));
+        utilityLocationPanel.setPreferredSize(new java.awt.Dimension(375, 40));
+        utilityLocationPanel.setLayout(new java.awt.BorderLayout());
 
         viewUtilityComboBox.setEditable(true);
         viewUtilityComboBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -120,47 +111,117 @@ public class GetViewUtilityCommandDialog extends AbstractQWinCommandDialog {
                 viewUtilityComboBoxActionPerformed(evt);
             }
         });
+        utilityLocationPanel.add(viewUtilityComboBox, java.awt.BorderLayout.CENTER);
+
+        browseButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        browseButton.setText("Browse...");
+        browseButton.setMaximumSize(new java.awt.Dimension(180, 35));
+        browseButton.setMinimumSize(new java.awt.Dimension(180, 35));
+        browseButton.setPreferredSize(new java.awt.Dimension(180, 35));
+        browseButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                browseButtonActionPerformed(evt);
+            }
+        });
+        utilityLocationPanel.add(browseButton, java.awt.BorderLayout.EAST);
+
+        viewUtilityPanel.add(utilityLocationPanel, java.awt.BorderLayout.CENTER);
+
+        innerParentPanel.add(viewUtilityPanel);
 
         useForThisExtensionCheckBox.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         useForThisExtensionCheckBox.setText("Always use the selected program to open this kind of file.");
+        innerParentPanel.add(useForThisExtensionCheckBox);
 
-        org.jdesktop.layout.GroupLayout layout = new org.jdesktop.layout.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-                layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                .add(layout.createSequentialGroup()
-                        .add(20, 20, 20)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                                .add(viewUtilityLabel, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 500, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(layout.createSequentialGroup()
-                                        .add(viewUtilityComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 500, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED)
-                                        .add(browseButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                                .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING, false)
-                                        .add(layout.createSequentialGroup()
-                                                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                                .addPreferredGap(org.jdesktop.layout.LayoutStyle.RELATED, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 100, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                                        .add(useForThisExtensionCheckBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, 500, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)))
-                        .add(56, 56, 56))
+        parentPanel.add(innerParentPanel, java.awt.BorderLayout.PAGE_START);
+
+        okButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        okButton.setText("   OK   ");
+        okButton.setMaximumSize(new java.awt.Dimension(120, 35));
+        okButton.setMinimumSize(new java.awt.Dimension(120, 35));
+        okButton.setPreferredSize(new java.awt.Dimension(120, 35));
+        okButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                okButtonActionPerformed(evt);
+            }
+        });
+        okCancelButtonPanel.add(okButton);
+
+        cancelButton.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        cancelButton.setText("Cancel");
+        cancelButton.setMaximumSize(new java.awt.Dimension(120, 35));
+        cancelButton.setMinimumSize(new java.awt.Dimension(120, 35));
+        cancelButton.setPreferredSize(new java.awt.Dimension(120, 35));
+        cancelButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cancelButtonActionPerformed(evt);
+            }
+        });
+        okCancelButtonPanel.add(cancelButton);
+
+        parentPanel.add(okCancelButtonPanel, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(parentPanel, java.awt.BorderLayout.CENTER);
+
+        topSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout topSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(topSpacerPanel);
+        topSpacerPanel.setLayout(topSpacerPanelLayout);
+        topSpacerPanelLayout.setHorizontalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 1174, Short.MAX_VALUE)
         );
-        layout.setVerticalGroup(
-                layout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
-                .add(layout.createSequentialGroup()
-                        .add(20, 20, 20)
-                        .add(viewUtilityLabel)
-                        .add(6, 6, 6)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                                .add(viewUtilityComboBox, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(browseButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                        .add(4, 4, 4)
-                        .add(useForThisExtensionCheckBox)
-                        .add(17, 17, 17)
-                        .add(layout.createParallelGroup(org.jdesktop.layout.GroupLayout.BASELINE)
-                                .add(okButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE)
-                                .add(cancelButton, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE, org.jdesktop.layout.GroupLayout.DEFAULT_SIZE, org.jdesktop.layout.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(15, Short.MAX_VALUE))
+        topSpacerPanelLayout.setVerticalGroup(
+            topSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
         );
+
+        getContentPane().add(topSpacerPanel, java.awt.BorderLayout.NORTH);
+
+        leftSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout leftSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(leftSpacerPanel);
+        leftSpacerPanel.setLayout(leftSpacerPanelLayout);
+        leftSpacerPanelLayout.setHorizontalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        leftSpacerPanelLayout.setVerticalGroup(
+            leftSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 161, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(leftSpacerPanel, java.awt.BorderLayout.WEST);
+
+        rightSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout rightSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(rightSpacerPanel);
+        rightSpacerPanel.setLayout(rightSpacerPanelLayout);
+        rightSpacerPanelLayout.setHorizontalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+        rightSpacerPanelLayout.setVerticalGroup(
+            rightSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 161, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(rightSpacerPanel, java.awt.BorderLayout.EAST);
+
+        bottomSpacerPanel.setMaximumSize(new java.awt.Dimension(10, 10));
+
+        org.jdesktop.layout.GroupLayout bottomSpacerPanelLayout = new org.jdesktop.layout.GroupLayout(bottomSpacerPanel);
+        bottomSpacerPanel.setLayout(bottomSpacerPanelLayout);
+        bottomSpacerPanelLayout.setHorizontalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 1174, Short.MAX_VALUE)
+        );
+        bottomSpacerPanelLayout.setVerticalGroup(
+            bottomSpacerPanelLayout.createParallelGroup(org.jdesktop.layout.GroupLayout.LEADING)
+            .add(0, 10, Short.MAX_VALUE)
+        );
+
+        getContentPane().add(bottomSpacerPanel, java.awt.BorderLayout.SOUTH);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -223,12 +284,15 @@ public class GetViewUtilityCommandDialog extends AbstractQWinCommandDialog {
     private String selectUtility(String dialogTitle) {
         String viewUtility;
         String initialDirectory = System.getProperty("user.dir");
+        int fontSize = QWinFrame.getQWinFrame().getFontSize() + 1;
+        Font font = QWinFrame.getQWinFrame().getFont(fontSize);
         JFileChooser chooser = new JFileChooser();
         UtilityFileFilter filter = new UtilityFileFilter();
         chooser.setFileFilter(filter);
         chooser.setDialogTitle(dialogTitle);
         chooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
         chooser.setApproveButtonText("Select");
+        setFileChooserFont(chooser, font);
         if (initialDirectory.length() > 0) {
             chooser.setCurrentDirectory(new File(initialDirectory));
         }
@@ -272,12 +336,21 @@ public class GetViewUtilityCommandDialog extends AbstractQWinCommandDialog {
         }
     }
 
-// Variables declaration - do not modify//GEN-BEGIN:variables
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel bottomSpacerPanel;
     private javax.swing.JButton browseButton;
     private javax.swing.JButton cancelButton;
+    private javax.swing.JPanel innerParentPanel;
+    private javax.swing.JPanel leftSpacerPanel;
     private javax.swing.JButton okButton;
+    private javax.swing.JPanel okCancelButtonPanel;
+    private javax.swing.JPanel parentPanel;
+    private javax.swing.JPanel rightSpacerPanel;
+    private javax.swing.JPanel topSpacerPanel;
     private javax.swing.JCheckBox useForThisExtensionCheckBox;
+    private javax.swing.JPanel utilityLocationPanel;
     private javax.swing.JComboBox viewUtilityComboBox;
     private javax.swing.JLabel viewUtilityLabel;
-// End of variables declaration//GEN-END:variables
+    private javax.swing.JPanel viewUtilityPanel;
+    // End of variables declaration//GEN-END:variables
 }

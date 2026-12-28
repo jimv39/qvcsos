@@ -456,7 +456,7 @@ public final class ProjectTreeControl extends javax.swing.JPanel {
     }
 
     void addServerMenuItems(javax.swing.JMenu menu) {
-        Font menuFont = new Font("Arial", 0, 12);
+        Font menuFont = QWinFrame.getQWinFrame().getFont(QWinFrame.getQWinFrame().getFontSize() + 1);
 
         menu.removeAll();
 
@@ -487,7 +487,7 @@ public final class ProjectTreeControl extends javax.swing.JPanel {
     }
 
     void addProjectMenuItems(javax.swing.JMenu menu) {
-        Font menuFont = new Font("Arial", 0, 12);
+        Font menuFont = QWinFrame.getQWinFrame().getFont(QWinFrame.getQWinFrame().getFontSize() + 1);
 
         menu.removeAll();
 
